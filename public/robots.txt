@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /my-booking
+Disallow: /login
+Disallow: /register
+
+# Replace the domain below with the production domain before launch.
+Sitemap: https://www.example.com/sitemap.xml
