@@ -10,7 +10,7 @@ export const site = {
   tagline: "Making Sacred Journeys Easier",
   established: 2026,
   url: "https://www.wetravelsnusukservices.com.ng",
-  registration: "CAC registration in progress",
+  registration: "",
   contact: {
     phone: "+2348032066837" as string | undefined,
     whatsapp: "2348032066837" as string | undefined, // international digits only

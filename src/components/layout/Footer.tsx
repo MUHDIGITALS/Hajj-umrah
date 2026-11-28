@@ -55,7 +55,7 @@ export default function Footer() {
             </Link>
             <p className="footer-tagline">{site.tagline}.</p>
             <p>Umrah and Hajj travel services from Lagos, Nigeria.</p>
-            <p className="footer-reg">{site.registration}</p>
+            {site.registration && <p className="footer-reg">{site.registration}</p>}
           </div>
 
           {columns.map((col) => (

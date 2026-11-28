@@ -440,10 +440,14 @@ main:focus {
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
-.art svg {
+.art svg,
+.art img {
   width: 100%;
   height: 100%;
   display: block;
+}
+.art img {
+  object-fit: cover;
 }
 
 /* ---------- Reveal (single, subtle) ---------- */

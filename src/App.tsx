@@ -55,7 +55,6 @@ function isAdmin(path: string) {
 
 function Routes() {
   const { path } = useLocation();
-  if (isAdmin(path)) return <AdminApp />;
   for (const r of routes) {
     const params = matchPath(r.pattern, path);
     if (params) return r.render(params);
@@ -63,14 +62,24 @@ function Routes() {
   return <NotFound />;
 }
 
+function Site() {
+  const { path } = useLocation();
+  const fallback = <div className="route-loading" role="status">Loading…</div>;
+  // The admin area is a standalone application: no public header, footer or page chrome.
+  if (isAdmin(path)) return <Suspense fallback={fallback}><AdminApp /></Suspense>;
+  return (
+    <Layout>
+      <Suspense fallback={fallback}>
+        <Routes />
+      </Suspense>
+    </Layout>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <Layout>
-        <Suspense fallback={<div className="route-loading" role="status">Loading…</div>}>
-          <Routes />
-        </Suspense>
-      </Layout>
+      <Site />
     </Router>
   );
 }

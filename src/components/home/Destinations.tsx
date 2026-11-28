@@ -1,7 +1,6 @@
 import Photo from "../ui/Photo";
 import { MadinahArt } from "../ui/Art";
 import Button from "../ui/Button";
-import Notice from "../ui/Notice";
 
 export default function Destinations() {
   return (
@@ -39,7 +38,6 @@ export default function Destinations() {
               The city of the Prophet ﷺ, with Al-Masjid an-Nabawi and its Green Dome, a place of calm and reflection
               for many pilgrims.
             </p>
-            <Notice tone="demo">A photograph of Madinah will replace this illustration once supplied.</Notice>
           </div>
         </article>
       </div>

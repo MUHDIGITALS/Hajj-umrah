@@ -227,7 +227,7 @@ function Wizard({ pkgs, slug, setSlug, onDone }: { pkgs: DbPackage[]; slug: stri
             <div><dt>Departure</dt><dd>{formatDate(dep.depart_date)} → {formatDate(dep.return_date)}</dd></div>
             <div><dt>Travellers</dt><dd>{adults} adult{adults === 1 ? "" : "s"}{kids.length ? `, ${kids.length} child${kids.length === 1 ? "" : "ren"}` : ""}{infants ? `, ${infants} infant${infants === 1 ? "" : "s"}` : ""}</dd></div>
             <div><dt>Lead traveller</dt><dd>{lead.name}<br />{lead.email}<br />{lead.phone}</dd></div>
-            <div><dt>Estimated total</dt><dd>{quote != null ? formatNaira(quote) : "To be confirmed in your written quotation"}</dd></div>
+            <div><dt>Estimated total</dt><dd>{quote != null ? formatNaira(quote) : "Provided in your written quotation"}</dd></div>
           </dl>
           <Notice>The final amount is confirmed in writing by our team. No payment is taken online.</Notice>
           <label className="check-row">

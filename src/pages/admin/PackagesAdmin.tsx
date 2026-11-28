@@ -102,7 +102,7 @@ function Editor({ id }: { id: string }) {
               <Field label="Package name" required><input value={f.name ?? ""} onChange={(e) => { set("name", e.target.value); if (isNew) set("slug", slugify(e.target.value)); }} /></Field>
               <Field label="Web address (slug)"><input value={f.slug ?? ""} onChange={(e) => set("slug", slugify(e.target.value))} /></Field>
               <Field label="Category"><select value={f.category} onChange={(e) => set("category", e.target.value)}>{CATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></Field>
-              <Field label="Status" help="Draft and archived packages are never public."><select value={f.status} onChange={(e) => set("status", e.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></Field>
+              <Field label="Status"><select value={f.status} onChange={(e) => set("status", e.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></Field>
               <Field label="Short summary" wide><input value={f.summary ?? ""} onChange={(e) => set("summary", e.target.value)} /></Field>
               <Field label="Description" wide><textarea rows={5} value={f.description ?? ""} onChange={(e) => set("description", e.target.value)} /></Field>
               <div className="ad-field--wide"><ImageUpload value={f.image_path ?? null} onChange={(v) => set("image_path", v)} folder="packages" label="Package image" /></div>
@@ -114,14 +114,14 @@ function Editor({ id }: { id: string }) {
               <Field label="Infant"><input type="number" min={0} value={f.price_infant ?? ""} onChange={(e) => set("price_infant", e.target.value)} /></Field>
               <Field label="Visa fee"><input type="number" min={0} value={f.visa_fee ?? ""} onChange={(e) => set("visa_fee", e.target.value)} /></Field>
               <Field label="Discount note" wide><input value={f.discount_note ?? ""} onChange={(e) => set("discount_note", e.target.value)} /></Field>
-              <div className="ad-field--wide"><Check checked={!!f.price_approved} onChange={(v) => set("price_approved", v)}>These prices are approved by management. Prices stay hidden from the public until this is ticked.</Check></div>
+              <div className="ad-field--wide"><Check checked={!!f.price_approved} onChange={(v) => set("price_approved", v)}>Show these prices on the website</Check></div>
             </div></Card>
             <Card title="Travel arrangements"><div className="ad-form">
               <Field label="Inclusions (one per line)"><textarea rows={6} value={(f.inclusions ?? []).join("\n")} onChange={(e) => set("inclusions", e.target.value.split("\n"))} /></Field>
               <Field label="Exclusions (one per line)"><textarea rows={6} value={(f.exclusions ?? []).join("\n")} onChange={(e) => set("exclusions", e.target.value.split("\n"))} /></Field>
               <Field label="Transportation / transfers" wide><input value={f.transfers ?? ""} onChange={(e) => set("transfers", e.target.value)} /></Field>
               <Field label="Flight information" wide><input value={f.flight_info ?? ""} onChange={(e) => set("flight_info", e.target.value)} /></Field>
-              <Field label="Visa arrangements" wide help="Do not promise approval. Say who applies and what is covered."><textarea rows={2} value={f.visa_arrangement ?? ""} onChange={(e) => set("visa_arrangement", e.target.value)} /></Field>
+              <Field label="Visa arrangements" wide><textarea rows={2} value={f.visa_arrangement ?? ""} onChange={(e) => set("visa_arrangement", e.target.value)} /></Field>
               <Field label="Booking conditions" wide><textarea rows={3} value={f.booking_conditions ?? ""} onChange={(e) => set("booking_conditions", e.target.value)} /></Field>
             </div></Card>
           </fieldset>

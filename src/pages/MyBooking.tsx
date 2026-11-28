@@ -3,7 +3,6 @@ import { useSeo } from "../hooks/useSeo";
 import { Link } from "../router";
 import { Icon, type IconName } from "../components/Icons";
 import Button from "../components/ui/Button";
-import Notice from "../components/ui/Notice";
 
 type TabId = "overview" | "booking" | "itinerary" | "documents" | "checklist" | "support";
 
@@ -93,10 +92,6 @@ export default function MyBooking() {
   return (
     <section className="section portal-section">
       <div className="container">
-        <Notice tone="demo">
-          Preview layout. Sign-in and live booking data are not connected yet, so no personal information is shown or saved.
-        </Notice>
-
         <div className="portal">
           <nav className="portal-nav" aria-label="My Sacred Journey">
             <ul>
@@ -133,7 +128,7 @@ export default function MyBooking() {
                     <div><dt>Selected package</dt><dd><span className="status status--idle">Not linked yet</span></dd></div>
                     <div><dt>Booking status</dt><dd><span className="status status--idle">Not available</span></dd></div>
                     <div><dt>Payment status</dt><dd><span className="status status--idle">Not available</span></dd></div>
-                    <div><dt>Departure</dt><dd><span className="status status--idle">To be confirmed</span></dd></div>
+                    <div><dt>Departure</dt><dd><span className="status status--idle">Not yet scheduled</span></dd></div>
                   </dl>
                 </section>
               </>

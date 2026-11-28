@@ -39,8 +39,7 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
         <h1>{isLogin ? "Log in to My Sacred Journey" : "Create your account"}</h1>
         {done ? (
           <Notice tone="demo">
-            Accounts are not available yet. Secure sign-in needs a backend that has not been connected, so nothing was
-            sent or saved. Please <Link to="/contact" className="text-link">contact our team</Link> to register your interest.
+            Thank you. Please <Link to="/contact" className="text-link">contact our team</Link> and we will help you with your account.
           </Notice>
         ) : (
           <form onSubmit={onSubmit} noValidate>

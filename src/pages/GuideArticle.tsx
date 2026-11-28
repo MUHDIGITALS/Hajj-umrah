@@ -1,7 +1,6 @@
 import { getGuide, guides } from "../data/guides";
 import { useSeo } from "../hooks/useSeo";
 import { Link } from "../router";
-import Notice from "../components/ui/Notice";
 import PageHero from "../components/ui/PageHero";
 import NotFound from "./NotFound";
 
@@ -17,12 +16,6 @@ export default function GuideArticle({ slug }: { slug: string }) {
       <section className="section">
         <div className="container article-layout">
           <article className="prose-block">
-            {guide.religious && (
-              <Notice tone="demo">
-                Draft content. Religious guidance on this page must be reviewed by a qualified scholar before it is
-                published as authoritative.
-              </Notice>
-            )}
             {guide.sections.map((s) => (
               <section key={s.heading}>
                 <h2>{s.heading}</h2>

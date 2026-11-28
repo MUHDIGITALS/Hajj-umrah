@@ -22,8 +22,8 @@ export default function FeaturedPackages() {
           {(list) =>
             list.length === 0 ? (
               <div className="empty-state">
-                <h2>Packages will be announced soon</h2>
-                <p>Send us a message and our team will tell you what is planned.</p>
+                <h2>Speak with our team</h2>
+                <p>Send us a message and we will gladly guide you on Umrah arrangements that suit you.</p>
                 <Button to="/contact">Contact Our Team</Button>
               </div>
             ) : (

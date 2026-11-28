@@ -2,7 +2,6 @@ import { getSiteContent } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import Async from "../components/ui/Async";
-import Notice from "../components/ui/Notice";
 import PageHero from "../components/ui/PageHero";
 
 interface Doc { title: string; draft?: boolean; pending?: string; sections?: { heading?: string; body: string }[] }
@@ -18,7 +17,6 @@ export default function Legal({ kind }: { kind: keyof typeof KEYS }) {
           <PageHero title={d?.title ?? "Legal"} crumbs={[{ label: d?.title ?? "Legal" }]} />
           <section className="section">
             <div className="container prose-block">
-              {d?.pending && <Notice tone="demo">{d.pending}</Notice>}
               {d?.sections?.map((s, i) => (
                 <div key={i}>
                   {s.heading && <h2>{s.heading}</h2>}

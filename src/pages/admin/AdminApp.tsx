@@ -62,7 +62,6 @@ function Login() {
         <label className="ad-field"><span>Password</span><input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
         {err && <Notice tone="bad">{err}</Notice>}
         <button className="ad-btn ad-btn--primary" disabled={busy}><span>{busy ? "Signing in…" : "Sign in"}</span></button>
-        <small style={{ color: "var(--muted)" }}>Authorised Wetravels staff only. Activity is logged.</small>
       </form>
     </div>
   );

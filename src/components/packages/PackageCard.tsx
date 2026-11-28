@@ -30,7 +30,7 @@ export default function PackageCard({ pkg }: { pkg: DbPackage }) {
         <dl className="facts">
           <div>
             <dt>Next departure</dt>
-            <dd>{next ? `${formatDate(next.depart_date)} · ${SEASON_LABEL[next.season]}` : pkg.category === "visa_assistance" ? "Year-round enquiry" : "Dates to be announced"}</dd>
+            <dd>{next ? `${formatDate(next.depart_date)} · ${SEASON_LABEL[next.season]}` : pkg.category === "visa_assistance" ? "Year-round enquiry" : "Contact us for dates"}</dd>
           </div>
           {next?.duration_nights ? (
             <div>

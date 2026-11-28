@@ -27,7 +27,7 @@ export const guides: Guide[] = [
       {
         heading: "Learn the rites",
         body: [
-          "Study the rites with a qualified teacher before you travel. The detailed rulings for each rite will be added here after scholarly review.",
+          "Study the rites with a qualified teacher before you travel.",
         ],
       },
     ],
@@ -46,7 +46,7 @@ export const guides: Guide[] = [
       {
         heading: "Learn the steps",
         body: [
-          "Umrah has a set order of rites. Learn them with a qualified teacher before departure. A verified step-by-step explanation will be added here after scholarly review.",
+          "Umrah has a set order of rites. Learn them with a qualified teacher before departure.",
         ],
       },
       {
@@ -71,7 +71,7 @@ export const guides: Guide[] = [
       {
         heading: "Before you travel",
         body: [
-          "Ask your group leader or a qualified scholar where and when you will enter ihram on your itinerary. Detailed rulings will be added after scholarly review.",
+          "Ask your group leader or a qualified scholar where and when you will enter ihram on your itinerary.",
         ],
       },
     ],
@@ -163,7 +163,7 @@ export const guides: Guide[] = [
       {
         heading: "Duas",
         body: [
-          "Verified Arabic text, transliteration and translation will be added here once reviewed by a qualified scholar. We do not publish duas from memory.",
+          "Learn the duas from a qualified teacher or a trusted printed source, and keep a small copy with you throughout your journey.",
         ],
       },
     ],

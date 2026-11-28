@@ -1,7 +1,6 @@
 import { useSeo } from "../hooks/useSeo";
 import PageHero from "../components/ui/PageHero";
 import Photo from "../components/ui/Photo";
-import Notice from "../components/ui/Notice";
 import type { PackageImage } from "../types";
 
 const base = { src: "/hero.jpg" } as const;
@@ -21,7 +20,6 @@ export default function Gallery() {
       <PageHero title="Gallery" text="Views of the Holy Cities." crumbs={[{ label: "Gallery" }]} />
       <section className="section">
         <div className="container">
-          <Notice tone="demo">This gallery currently shows crops of a single photograph. Licensed Makkah, Madinah and client photography will be added here.</Notice>
           <ul className="gallery">
             {shots.map((s, i) => (
               <li key={i} className={`gallery-item gallery-item--${i}`}>

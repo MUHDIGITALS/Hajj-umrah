@@ -238,7 +238,7 @@ function EditBooking({ b, onClose, onSaved }: { b: Rec; onClose: () => void; onS
         <Field label="Phone"><input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
         <Field label="Room requirements"><input value={f.room_preference} onChange={(e) => setF({ ...f, room_preference: e.target.value })} /></Field>
         <Field label="Special assistance" wide><input value={f.special_assistance} onChange={(e) => setF({ ...f, special_assistance: e.target.value })} /></Field>
-        <Field label="Quoted total (NGN)" wide help="Use only a total that management has approved."><input type="number" min={0} value={f.quoted_total} onChange={(e) => setF({ ...f, quoted_total: e.target.value })} /></Field>
+        <Field label="Quoted total (NGN)" wide><input type="number" min={0} value={f.quoted_total} onChange={(e) => setF({ ...f, quoted_total: e.target.value })} /></Field>
       </div>
     </Modal>
   );
