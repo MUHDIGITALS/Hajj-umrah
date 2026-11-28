@@ -10,6 +10,8 @@ const Hajj = lazy(() => import("./pages/Hajj"));
 const Visa = lazy(() => import("./pages/Visa"));
 const Journal = lazy(() => import("./pages/Journal"));
 const JournalArticle = lazy(() => import("./pages/JournalArticle"));
+const Auth = lazy(() => import("./pages/Auth"));
+const MyBooking = lazy(() => import("./pages/MyBooking"));
 const AdminApp = lazy(() => import("./pages/admin/AdminApp"));
 const PackageDetails = lazy(() => import("./pages/PackageDetails"));
 const Guide = lazy(() => import("./pages/Guide"));
@@ -40,6 +42,9 @@ const routes: { pattern: string; render: (p: Params) => ReactElement }[] = [
   { pattern: "/faq", render: () => <Faq /> },
   { pattern: "/privacy", render: () => <Legal kind="privacy" /> },
   { pattern: "/terms", render: () => <Legal kind="terms" /> },
+  { pattern: "/login", render: () => <Auth mode="login" /> },
+  { pattern: "/register", render: () => <Auth mode="register" /> },
+  { pattern: "/my-booking", render: () => <MyBooking /> },
   { pattern: "/refund-policy", render: () => <Legal kind="refund" /> },
   { pattern: "/cookies", render: () => <Legal kind="cookies" /> },
 ];

@@ -28,6 +28,7 @@ const slides = [
   {
     strong: "Umrah Visa",
     line: "In less than 24 hrs.",
+    small: true,
     lead: "Fast, dependable Umrah visa assistance from a team that guides you through every step of the application.",
     cta: "Apply for Your Visa",
     to: "/visa-assistance",
@@ -79,7 +80,7 @@ export default function Hero() {
                   >
                     <Title {...(i === 0 ? { id: "hero-title" } : {})} className="hero-title">
                       <span className="hero-title-strong">{sl.strong}</span>
-                      <span>{sl.line}</span>
+                      <span className={"small" in sl && sl.small ? "hero-title-sub" : undefined}>{sl.line}</span>
                     </Title>
                     <p className="hero-lead">{sl.lead}</p>
                     <div className="cta-row">

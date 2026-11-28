@@ -824,3 +824,27 @@
 .hero-title span:not(.hero-title-strong) {
   font-weight: 500;
 }
+
+/* Same serif for every hero slide (the second slide's title is a <p>, not an <h1>). */
+.hero-title {
+  font-family: var(--serif);
+  margin: 0;
+}
+
+/* Second line of the visa slide: smaller, bold, same serif. */
+.hero-title span.hero-title-sub {
+  font-family: var(--serif);
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-top: 0.45em;
+  color: var(--navy);
+}
+
+/* Desktop: the header floats over the hero, so push the copy clear of it. */
+@media (min-width: 1041px) {
+  .hero-copy {
+    padding-top: calc(var(--header-h) + 56px);
+  }
+}

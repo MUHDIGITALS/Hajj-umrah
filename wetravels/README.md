@@ -15,3 +15,6 @@ Consider turning off public sign-ups in Supabase Auth settings.
 - Packages, departures and prices are managed in Admin → Packages. Prices stay hidden publicly until "approved" is ticked.
 - No online payment: staff record bank transfers on each booking.
 - Not yet run through `npm run build` in the authoring environment (no network). Run it once before deploying.
+
+## Pilgrim portal (preview)
+/login, /register and /my-booking ("My Sacred Journey") are front-end previews: forms validate input but are not yet connected to Supabase sign-in, and no booking data is shown.

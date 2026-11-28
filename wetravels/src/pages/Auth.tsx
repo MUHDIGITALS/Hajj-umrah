@@ -14,7 +14,7 @@ type Errors = Partial<Record<"fullName" | "email" | "password" | "confirm", stri
  */
 export default function Auth({ mode }: { mode: "login" | "register" }) {
   const isLogin = mode === "login";
-  useSeo(isLogin ? "Log in" : "Create account", "Access My Sacred Journey, the HajjWay pilgrim portal.", { noindex: true });
+  useSeo(isLogin ? "Log in" : "Create account", "Access My Sacred Journey, the Wetravels pilgrim portal.", { noindex: true });
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
 

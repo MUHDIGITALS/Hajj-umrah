@@ -38,13 +38,13 @@ function Ring({ value }: { value: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width="68" height="68" viewBox="0 0 68 68" role="img" aria-label={`${Math.round(value * 100)} percent of checklist complete`}>
-      <circle cx="34" cy="34" r={r} fill="none" stroke="#E9EFE8" strokeWidth="6" />
+      <circle cx="34" cy="34" r={r} fill="none" stroke="#EFE7D2" strokeWidth="6" />
       <circle
-        cx="34" cy="34" r={r} fill="none" stroke="#064B37" strokeWidth="6" strokeLinecap="round"
+        cx="34" cy="34" r={r} fill="none" stroke="#C99A36" strokeWidth="6" strokeLinecap="round"
         strokeDasharray={c} strokeDashoffset={c * (1 - value)} transform="rotate(-90 34 34)"
         style={{ transition: "stroke-dashoffset .4s ease" }}
       />
-      <text x="34" y="39" textAnchor="middle" fontSize="15" fontWeight="600" fill="#202522">{Math.round(value * 100)}%</text>
+      <text x="34" y="39" textAnchor="middle" fontSize="15" fontWeight="600" fill="#101D2B">{Math.round(value * 100)}%</text>
     </svg>
   );
 }
@@ -87,7 +87,7 @@ function Empty({ id }: { id: keyof typeof empties }) {
 }
 
 export default function MyBooking() {
-  useSeo("My Sacred Journey", "The HajjWay pilgrim portal: booking status, itinerary, documents and preparation checklist.", { noindex: true });
+  useSeo("My Sacred Journey", "The Wetravels pilgrim portal: booking status, itinerary, documents and preparation checklist.", { noindex: true });
   const [tab, setTab] = useState<TabId>("overview");
 
   return (
