@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import { GeometricPanel } from "../ui/Art";
 import SearchBar from "./SearchBar";
@@ -6,17 +7,43 @@ import TrustStrip from "./TrustStrip";
 function Waves() {
   return (
     <svg className="hero-waves" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1672 142" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 8C150 34 290 112 440 142L0 142Z" fill="#064B37" />
-      <path d="M0 2C158 28 300 110 460 142" fill="none" stroke="#C99A4A" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
-      <path d="M0 14C146 42 280 116 424 142" fill="none" stroke="#E3C98F" strokeWidth="1" strokeOpacity=".7" vectorEffect="non-scaling-stroke" />
-      <path d="M1672 30C1560 34 1380 90 1250 142L1672 142Z" fill="#064B37" />
-      <path d="M1672 20C1550 24 1370 84 1232 142" fill="none" stroke="#C99A4A" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
-      <path d="M1672 34C1560 40 1388 94 1268 142" fill="none" stroke="#E3C98F" strokeWidth="1" strokeOpacity=".7" vectorEffect="non-scaling-stroke" />
+      <path d="M0 8C150 34 290 112 440 142L0 142Z" fill="#C99A36" />
+      <path d="M0 2C158 28 300 110 460 142" fill="none" stroke="#7D5C14" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+      <path d="M0 14C146 42 280 116 424 142" fill="none" stroke="#E5C578" strokeWidth="1" strokeOpacity=".7" vectorEffect="non-scaling-stroke" />
+      <path d="M1672 30C1560 34 1380 90 1250 142L1672 142Z" fill="#C99A36" />
+      <path d="M1672 20C1550 24 1370 84 1232 142" fill="none" stroke="#7D5C14" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+      <path d="M1672 34C1560 40 1388 94 1268 142" fill="none" stroke="#E5C578" strokeWidth="1" strokeOpacity=".7" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
 
+const slides = [
+  {
+    strong: "Hajj & Umrah",
+    line: "Made Easy.",
+    lead: "Plan your pilgrimage with greater clarity, thoughtful travel arrangements and dedicated assistance throughout your journey.",
+    cta: "Explore Packages",
+    to: "/packages",
+  },
+  {
+    strong: "Umrah Visa",
+    line: "In less than 24 hrs.",
+    small: true,
+    lead: "Fast, dependable Umrah visa assistance from a team that guides you through every step of the application.",
+    cta: "Apply for Your Visa",
+    to: "/visa-assistance",
+  },
+];
+
 export default function Hero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 3000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-main">
@@ -39,25 +66,34 @@ export default function Hero() {
             <div className="eyebrow-row">
               <span className="eyebrow-line" aria-hidden="true" />
               <span className="eyebrow">YOUR SACRED JOURNEY</span>
+              <span className="eyebrow-line eyebrow-line--end" aria-hidden="true" />
             </div>
 
-            <h1 id="hero-title" className="hero-title">
-              <span className="hero-title-strong">Hajj &amp; Umrah</span>
-              <span>Made Easy.</span>
-            </h1>
-
-            <p className="hero-lead">
-              Plan your pilgrimage with greater clarity, thoughtful travel arrangements and dedicated assistance
-              throughout your journey.
-            </p>
-
-            <div className="cta-row">
-              <Button to="/hajj-packages" arrow>
-                Explore Packages
-              </Button>
-              <Button to="/contact" variant="secondary">
-                Speak With Our Team
-              </Button>
+            <div className="hero-slides">
+              {slides.map((sl, i) => {
+                const Title = i === 0 ? "h1" : "p";
+                return (
+                  <div
+                    key={sl.strong}
+                    className={`hero-slide${i === active ? " is-active" : ""}`}
+                    aria-hidden={i === active ? undefined : true}
+                  >
+                    <Title {...(i === 0 ? { id: "hero-title" } : {})} className="hero-title">
+                      <span className="hero-title-strong">{sl.strong}</span>
+                      <span className={"small" in sl && sl.small ? "hero-title-sub" : undefined}>{sl.line}</span>
+                    </Title>
+                    <p className="hero-lead">{sl.lead}</p>
+                    <div className="cta-row">
+                      <Button to={sl.to} arrow>
+                        {sl.cta}
+                      </Button>
+                      <Button to="/contact" variant="secondary">
+                        Speak With Our Team
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
