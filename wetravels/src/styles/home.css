@@ -727,3 +727,70 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* ---------- Bright gold landing hero (desktop-first refresh) ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse 900px 600px at 15% 30%, #fffefb 0%, rgba(255, 254, 251, 0) 70%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf5e6 100%);
+}
+.hero-title-strong {
+  color: var(--gold-ink);
+}
+.hero-title {
+  color: var(--navy);
+}
+.eyebrow {
+  color: var(--navy);
+}
+.eyebrow-line--end {
+  display: block;
+  width: 64px;
+}
+.hero .btn--primary {
+  background: linear-gradient(135deg, #d8ac4a 0%, var(--gold) 55%, #b88626 100%);
+  color: var(--navy-deep);
+  box-shadow: 0 10px 24px rgba(201, 154, 54, 0.35);
+}
+.hero .btn--primary:hover {
+  background: linear-gradient(135deg, #e5c578 0%, #d8ac4a 100%);
+}
+.hero .btn--secondary {
+  color: var(--navy);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.55);
+}
+.hero .btn--secondary:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+.hero .search-card {
+  box-shadow: 0 18px 44px rgba(201, 154, 54, 0.2), 0 2px 6px rgba(70, 55, 20, 0.05);
+}
+.hero .search-card .btn--primary {
+  color: var(--navy-deep);
+}
+.hero .stepper button:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.hero .sfield select:focus,
+.hero .sfield input:focus {
+  outline-color: rgba(201, 154, 54, 0.6);
+}
+
+@media (min-width: 901px) {
+  /* Image reaches further across the hero and melts into the bright left side. */
+  .hero-media {
+    width: 68%;
+  }
+  .hero-media img {
+    filter: saturate(1.05) brightness(1.04);
+  }
+  .hero-fade {
+    background:
+      linear-gradient(90deg, #fffdf8 0%, rgba(255, 253, 248, 0.88) 14%, rgba(255, 253, 248, 0) 48%),
+      linear-gradient(180deg, rgba(255, 253, 248, 0.55) 0%, rgba(255, 253, 248, 0) 22%),
+      linear-gradient(180deg, rgba(251, 245, 230, 0) 88%, #fbf5e6 100%);
+  }
+}

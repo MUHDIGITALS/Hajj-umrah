@@ -16,6 +16,16 @@ export default function Header() {
   const { path } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Transparent-over-hero header only on desktop; on mobile it stays solid.
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1041px)").matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1041px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // Close menus on navigation.
   useEffect(() => {
@@ -42,13 +52,13 @@ export default function Header() {
   }, []);
 
   const is = (to: string) => (to === "/" ? path === "/" : path === to || path.startsWith(to + "/"));
-  const overHero = path === "/" && !scrolled && !open;
+  const overHero = path === "/" && !scrolled && !open && wide;
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${overHero ? " is-over-hero" : ""}`}>
       <div className="container header-inner">
         <Link className="logo" to="/" aria-label="Wetravels Nusuk Services home">
-          <Logo height={overHero ? 52 : 46} variant={overHero ? "dark" : "light"} />
+          <Logo height={overHero ? 52 : 46} variant="light" />
         </Link>
 
         <nav className="nav" aria-label="Main">

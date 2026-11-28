@@ -268,3 +268,25 @@
   font-size: 0.875rem;
   opacity: 0.8;
 }
+
+
+/* ---------- Bright header over the hero ---------- */
+.site-header.is-over-hero {
+  background: linear-gradient(to bottom, rgba(255, 253, 248, 0.96) 0%, rgba(255, 253, 248, 0.7) 60%, rgba(255, 253, 248, 0) 100%);
+}
+.site-header.is-over-hero .nav-link {
+  color: var(--navy);
+}
+.site-header.is-over-hero .nav-link:hover {
+  color: var(--gold-ink);
+}
+.site-header.is-over-hero .nav-link.active {
+  border-bottom-color: var(--gold);
+}
+.site-header.is-over-hero .menu-toggle {
+  color: var(--navy);
+}
+.header-cta {
+  background: linear-gradient(135deg, #d8ac4a 0%, var(--gold) 55%, #b88626 100%);
+  box-shadow: 0 8px 18px rgba(201, 154, 54, 0.3);
+}
