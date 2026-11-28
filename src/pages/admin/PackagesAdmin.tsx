@@ -1,188 +1,160 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../lib/auth";
-import { friendlyError, supabase } from "../../lib/supabase";
+import { supabase } from "../../lib/supabase";
 import { useLoad } from "../../hooks/useLoad";
 import { useNavigate, useSearchParams } from "../../router";
-import { formatNaira } from "../../services/api";
-import Async from "../../components/ui/Async";
-import { Badge } from "./ui";
+import { Badge, Btn, BtnLink, Card, Check, DataTable, Empty, Field, FilterSelect, LoadView, Notice, PageHeader, SearchBox, addDays, errMsg, fmtDate, iso, label, money, rpc, slugify, useFeedback, type Rec } from "./kit";
+import Crud, { ImageUpload } from "./Crud";
 
-interface Pkg {
-  id: string; slug: string; name: string; category: string; summary: string | null; description: string | null; status: string;
-  price_adult: number | null; price_child: number | null; price_infant: number | null; visa_fee: number | null; price_approved: boolean;
-  transfers: string | null; flight_info: string | null; booking_conditions: string | null; inclusions: string[]; exclusions: string[]; image_path: string | null; image_alt: string | null;
-}
-interface Dep { id: string; season: string; depart_date: string; return_date: string; duration_nights: number | null; capacity: number | null; airline: string | null; flight_info: string | null; published: boolean }
-
-const blank = { name: "", slug: "", category: "standard", status: "draft" } as Partial<Pkg>;
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const num = (v: string) => (v.trim() === "" ? null : Number(v));
-const lines = (v: string) => v.split("\n").map((x) => x.trim()).filter(Boolean);
+const CATS = [{ value: "standard", label: "Standard" }, { value: "premium", label: "Premium" }, { value: "vvip", label: "VVIP" }, { value: "visa_assistance", label: "Umrah Visa Assistance" }];
+const SEASONS = [{ value: "december", label: "December" }, { value: "january", label: "January" }, { value: "ramadan", label: "Ramadan" }, { value: "other", label: "Other dates" }];
+const catLabel = (c: string) => CATS.find((x) => x.value === c)?.label ?? c;
 
 export default function PackagesAdmin() {
-  const params = useSearchParams();
-  const navigate = useNavigate();
-  const id = params.get("id");
-  const { can } = useAuth();
-  const [list, retry] = useLoad(async () => {
-    const { data, error } = await supabase.from("packages").select("id,slug,name,category,status,price_adult,price_approved").order("sort_order").order("name");
-    if (error) throw error;
-    return data as Pick<Pkg, "id" | "slug" | "name" | "category" | "status" | "price_adult" | "price_approved">[];
-  }, [id]);
+  const id = useSearchParams().get("id");
+  return id ? <Editor id={id} /> : <List />;
+}
 
-  if (id) return <Editor id={id} back={() => navigate("/admin/packages")} />;
+function List() {
+  const { can } = useAuth();
+  const { toast, confirm } = useFeedback();
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("");
+  const [st, setSt] = useState("");
+  const [state, reload] = useLoad(async () => {
+    const { data, error } = await supabase.from("packages").select("id,name,slug,category,status,price_adult,price_approved,package_departures(id,depart_date,published)").order("sort_order").order("name");
+    if (error) throw error;
+    return (data ?? []) as Rec[];
+  }, []);
+  const setStatus = async (p: Rec, status: string) => {
+    if (status === "published" && !(await confirm({ title: `Publish "${p.name}"?`, text: p.price_approved ? "It will be visible on the public website." : "Prices are not approved, so the website will show it as enquiry-only without prices.", confirmLabel: "Publish" }))) return;
+    if (status === "archived" && !(await confirm({ title: `Archive "${p.name}"?`, text: "It disappears from the website. Existing bookings are kept.", confirmLabel: "Archive", danger: true }))) return;
+    const { error } = await supabase.from("packages").update({ status }).eq("id", p.id);
+    if (error) toast(errMsg(error), "bad"); else { toast(`Package ${status}.`); reload(); }
+  };
   return (
     <>
-      <h1>Packages</h1>
-      {can("packages.manage") && <button className="btn btn--primary btn--sm" onClick={() => navigate("/admin/packages?id=new")}><span>New package</span></button>}
-      <Async state={list} retry={retry}>
-        {(rows) => rows.length === 0 ? <p>No packages yet.</p> : (
-          <div className="table-wrap"><table className="data-table">
-            <thead><tr><th>Name</th><th>Type</th><th>Price</th><th>Status</th></tr></thead>
-            <tbody>{rows.map((r) => (
-              <tr key={r.id} className="row-link" onClick={() => navigate(`/admin/packages?id=${r.id}`)}>
-                <td>{r.name}</td><td>{r.category}</td>
-                <td>{r.price_adult != null ? `${formatNaira(r.price_adult)}${r.price_approved ? "" : " (not approved)"}` : "·"}</td>
-                <td><Badge status={r.status} /></td>
-              </tr>))}</tbody>
-          </table></div>
-        )}
-      </Async>
+      <PageHeader title="Umrah Packages" subtitle="Only management-approved details should be published. Drafts are never shown to the public." actions={can("packages.manage") ? <BtnLink to="/admin/packages?id=new" kind="gold" icon="plus">Add package</BtnLink> : undefined} />
+      <Card pad={false}><div className="ad-card-body">
+        <div className="ad-toolbar"><SearchBox value={q} onChange={setQ} placeholder="Search packages" /><FilterSelect label="Category" value={cat} onChange={setCat} options={CATS} /><FilterSelect label="Status" value={st} onChange={setSt} options={["draft", "published", "archived"].map((v) => ({ value: v, label: label(v) }))} /></div>
+        <LoadView state={state} retry={reload}>
+          {(rows) => {
+            const list = rows.filter((r) => (!q || r.name.toLowerCase().includes(q.toLowerCase())) && (!cat || r.category === cat) && (!st || r.status === st));
+            return <DataTable rows={list} rowKey={(r) => r.id} onRowClick={(r) => navigate(`/admin/packages?id=${r.id}`)} empty={<Empty title="No packages" text="Add your first package. Nothing is shown publicly until you publish it." />} cols={[
+              { key: "n", header: "Package", render: (r) => <b>{r.name}</b> }, { key: "c", header: "Category", render: (r) => catLabel(r.category) },
+              { key: "p", header: "Adult price", className: "num", render: (r) => (r.price_adult != null ? <>{money(r.price_adult)}{!r.price_approved && <span className="ad-sub">not approved</span>}</> : "—") },
+              { key: "d", header: "Upcoming departures", className: "num", render: (r) => (r.package_departures as Rec[]).filter((d) => d.depart_date >= iso(new Date())).length },
+              { key: "s", header: "Status", render: (r) => <Badge status={r.status} /> },
+              ...(can("packages.manage") ? [{ key: "a", header: "Actions", className: "num", render: (r: Rec) => (
+                <div className="ad-actions-cell" onClick={(e) => e.stopPropagation()}>
+                  {r.status !== "published" && r.status !== "archived" && <Btn size="sm" onClick={() => setStatus(r, "published")}>Publish</Btn>}
+                  {r.status === "published" && <Btn size="sm" onClick={() => setStatus(r, "draft")}>Unpublish</Btn>}
+                  {r.status !== "archived" ? <Btn size="sm" kind="danger" onClick={() => setStatus(r, "archived")}>Archive</Btn> : <Btn size="sm" onClick={() => setStatus(r, "draft")}>Restore</Btn>}
+                </div>) }] : [])]} />;
+          }}
+        </LoadView>
+      </div></Card>
     </>
   );
 }
 
-function Editor({ id, back }: { id: string; back: () => void }) {
+const blank: Rec = { name: "", slug: "", category: "standard", status: "draft", price_approved: false, inclusions: [], exclusions: [] };
+const numOrNull = (v: unknown) => (v === "" || v == null ? null : Number(v));
+
+function Editor({ id }: { id: string }) {
   const { can } = useAuth();
+  const { toast } = useFeedback();
+  const navigate = useNavigate();
   const manage = can("packages.manage");
   const isNew = id === "new";
-  const [state, reload] = useLoad<{ p: Partial<Pkg>; deps: Dep[] }>(async () => {
-    if (isNew) return { p: blank, deps: [] };
-    const [p, d] = await Promise.all([
-      supabase.from("packages").select("*").eq("id", id).single(),
-      supabase.from("package_departures").select("*").eq("package_id", id).order("depart_date"),
-    ]);
-    if (p.error) throw p.error;
-    return { p: p.data, deps: (d.data ?? []) as Dep[] };
+  const [state, reload] = useLoad(async () => {
+    if (isNew) return blank;
+    const { data, error } = await supabase.from("packages").select("*").eq("id", id).single();
+    if (error) throw error;
+    return data as Rec;
   }, [id]);
-  const [f, setF] = useState<Partial<Pkg>>(blank);
+  const [f, setF] = useState<Rec>(blank);
   const [msg, setMsg] = useState("");
-  const [ok, setOk] = useState("");
-  useEffect(() => { if (state.status === "ok") setF(state.data.p); }, [state]);
-
-  const set = <K extends keyof Pkg>(k: K, v: Pkg[K] | null) => setF((x) => ({ ...x, [k]: v }));
-
+  useEffect(() => { if (state.status === "ok") setF(state.data); }, [state]);
+  const set = (k: string, v: unknown) => setF((x) => ({ ...x, [k]: v }));
   const save = async () => {
-    setOk(""); setMsg("");
-    const row = {
-      name: f.name?.trim(), slug: f.slug?.trim() || slugify(f.name ?? ""), category: f.category, status: f.status,
-      summary: f.summary || null, description: f.description || null, transfers: f.transfers || null, flight_info: f.flight_info || null,
-      booking_conditions: f.booking_conditions || null, inclusions: f.inclusions ?? [], exclusions: f.exclusions ?? [],
-      price_adult: f.price_adult ?? null, price_child: f.price_child ?? null, price_infant: f.price_infant ?? null, visa_fee: f.visa_fee ?? null,
-      price_approved: !!f.price_approved, image_path: f.image_path || null, image_alt: f.image_alt || null,
-    };
+    setMsg("");
+    if ((f.name ?? "").trim().length < 3) return setMsg("Enter a package name (at least 3 characters).");
+    const row = { name: f.name.trim(), slug: (f.slug || slugify(f.name)).trim(), category: f.category, status: f.status, summary: f.summary || null, description: f.description || null, transfers: f.transfers || null, flight_info: f.flight_info || null,
+      booking_conditions: f.booking_conditions || null, visa_arrangement: f.visa_arrangement || null, discount_note: f.discount_note || null, inclusions: (f.inclusions ?? []).filter((x: string) => x.trim()), exclusions: (f.exclusions ?? []).filter((x: string) => x.trim()),
+      price_adult: numOrNull(f.price_adult), price_child: numOrNull(f.price_child), price_infant: numOrNull(f.price_infant), visa_fee: numOrNull(f.visa_fee), price_approved: !!f.price_approved, image_path: f.image_path || null, image_alt: f.image_alt || null };
     const q = isNew ? supabase.from("packages").insert(row).select("id").single() : supabase.from("packages").update(row).eq("id", id).select("id").single();
     const { data, error } = await q;
-    if (error) return setMsg(friendlyError(error).replace("Something went wrong. Please try again.", error.message));
-    setOk("Saved.");
-    if (isNew && data) window.location.assign(`/admin/packages?id=${data.id}`);
-    else reload();
+    if (error) return setMsg(errMsg(error));
+    toast("Package saved.");
+    if (isNew && data) navigate(`/admin/packages?id=${data.id}`); else reload();
   };
-
-  const upload = async (file: File) => {
-    const path = `packages/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, ""))}.${file.name.split(".").pop()}`;
-    const { error } = await supabase.storage.from("site-media").upload(path, file, { contentType: file.type });
-    if (error) return setMsg(error.message);
-    set("image_path", path);
-  };
-
   return (
     <>
-      <button className="btn btn--secondary btn--sm" onClick={back}><span>← All packages</span></button>
-      <h1>{isNew ? "New package" : f.name || "Package"}</h1>
-      <Async state={state} retry={reload}>
-        {({ deps }) => (
-          <>
-            {msg && <p className="field-error" role="alert">{msg}</p>}
-            {ok && <p role="status">{ok}</p>}
-            <fieldset disabled={!manage} className="admin-form">
-              <div className="form-grid">
-                <label className="field-group"><span>Name</span><input value={f.name ?? ""} onChange={(e) => { set("name", e.target.value); if (isNew) set("slug", slugify(e.target.value)); }} /></label>
-                <label className="field-group"><span>Slug</span><input value={f.slug ?? ""} onChange={(e) => set("slug", slugify(e.target.value))} /></label>
-                <label className="field-group"><span>Type</span><select value={f.category} onChange={(e) => set("category", e.target.value)}>{["standard", "premium", "vvip", "visa_assistance"].map((c) => <option key={c}>{c}</option>)}</select></label>
-                <label className="field-group"><span>Status</span><select value={f.status} onChange={(e) => set("status", e.target.value)}>{["draft", "published", "archived"].map((c) => <option key={c}>{c}</option>)}</select></label>
-                <label className="field-group"><span>Adult price (NGN)</span><input type="number" min="0" value={f.price_adult ?? ""} onChange={(e) => set("price_adult", num(e.target.value))} /></label>
-                <label className="field-group"><span>Child price</span><input type="number" min="0" value={f.price_child ?? ""} onChange={(e) => set("price_child", num(e.target.value))} /></label>
-                <label className="field-group"><span>Infant price</span><input type="number" min="0" value={f.price_infant ?? ""} onChange={(e) => set("price_infant", num(e.target.value))} /></label>
-                <label className="field-group"><span>Visa fee</span><input type="number" min="0" value={f.visa_fee ?? ""} onChange={(e) => set("visa_fee", num(e.target.value))} /></label>
-              </div>
-              <label className="check-row"><input type="checkbox" checked={!!f.price_approved} onChange={(e) => set("price_approved", e.target.checked)} /><span>Prices approved by management (prices are hidden from the public until this is ticked)</span></label>
-              <label className="field-group"><span>Summary</span><input value={f.summary ?? ""} onChange={(e) => set("summary", e.target.value)} /></label>
-              <label className="field-group"><span>Description</span><textarea rows={4} value={f.description ?? ""} onChange={(e) => set("description", e.target.value)} /></label>
-              <div className="form-grid">
-                <label className="field-group"><span>Inclusions (one per line)</span><textarea rows={5} value={(f.inclusions ?? []).join("\n")} onChange={(e) => set("inclusions", lines(e.target.value))} /></label>
-                <label className="field-group"><span>Exclusions (one per line)</span><textarea rows={5} value={(f.exclusions ?? []).join("\n")} onChange={(e) => set("exclusions", lines(e.target.value))} /></label>
-              </div>
-              <label className="field-group"><span>Transfers</span><input value={f.transfers ?? ""} onChange={(e) => set("transfers", e.target.value)} /></label>
-              <label className="field-group"><span>Flight information</span><input value={f.flight_info ?? ""} onChange={(e) => set("flight_info", e.target.value)} /></label>
-              <label className="field-group"><span>Booking conditions</span><textarea rows={3} value={f.booking_conditions ?? ""} onChange={(e) => set("booking_conditions", e.target.value)} /></label>
-              <div className="form-grid">
-                <label className="field-group"><span>Image</span><input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} /><small>{f.image_path ?? "None"}</small></label>
-                <label className="field-group"><span>Image description (alt text)</span><input value={f.image_alt ?? ""} onChange={(e) => set("image_alt", e.target.value)} /></label>
-              </div>
-              {manage && <button className="btn btn--primary" onClick={save}><span>Save package</span></button>}
-            </fieldset>
-
-            {!isNew && <Departures packageId={id} deps={deps} manage={manage} reload={reload} />}
-          </>
-        )}
-      </Async>
+      <PageHeader title={isNew ? "New package" : f.name || "Package"} back={{ to: "/admin/packages", label: "All packages" }} actions={!isNew ? <Badge status={f.status} /> : undefined} />
+      <LoadView state={state} retry={reload}>
+        {() => (<>
+          {msg && <Notice tone="bad">{msg}</Notice>}
+          {!manage && <Notice tone="info">You can view this package but not change it.</Notice>}
+          <fieldset disabled={!manage} style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 20 }}>
+            <Card title="Details"><div className="ad-form">
+              <Field label="Package name" required><input value={f.name ?? ""} onChange={(e) => { set("name", e.target.value); if (isNew) set("slug", slugify(e.target.value)); }} /></Field>
+              <Field label="Web address (slug)"><input value={f.slug ?? ""} onChange={(e) => set("slug", slugify(e.target.value))} /></Field>
+              <Field label="Category"><select value={f.category} onChange={(e) => set("category", e.target.value)}>{CATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</select></Field>
+              <Field label="Status" help="Draft and archived packages are never public."><select value={f.status} onChange={(e) => set("status", e.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></Field>
+              <Field label="Short summary" wide><input value={f.summary ?? ""} onChange={(e) => set("summary", e.target.value)} /></Field>
+              <Field label="Description" wide><textarea rows={5} value={f.description ?? ""} onChange={(e) => set("description", e.target.value)} /></Field>
+              <div className="ad-field--wide"><ImageUpload value={f.image_path ?? null} onChange={(v) => set("image_path", v)} folder="packages" label="Package image" /></div>
+              <Field label="Image description (alt text)" wide><input value={f.image_alt ?? ""} onChange={(e) => set("image_alt", e.target.value)} /></Field>
+            </div></Card>
+            <Card title="Approved prices (NGN)"><div className="ad-form">
+              <Field label="Adult"><input type="number" min={0} value={f.price_adult ?? ""} onChange={(e) => set("price_adult", e.target.value)} /></Field>
+              <Field label="Child"><input type="number" min={0} value={f.price_child ?? ""} onChange={(e) => set("price_child", e.target.value)} /></Field>
+              <Field label="Infant"><input type="number" min={0} value={f.price_infant ?? ""} onChange={(e) => set("price_infant", e.target.value)} /></Field>
+              <Field label="Visa fee"><input type="number" min={0} value={f.visa_fee ?? ""} onChange={(e) => set("visa_fee", e.target.value)} /></Field>
+              <Field label="Discount note" wide><input value={f.discount_note ?? ""} onChange={(e) => set("discount_note", e.target.value)} /></Field>
+              <div className="ad-field--wide"><Check checked={!!f.price_approved} onChange={(v) => set("price_approved", v)}>These prices are approved by management. Prices stay hidden from the public until this is ticked.</Check></div>
+            </div></Card>
+            <Card title="Travel arrangements"><div className="ad-form">
+              <Field label="Inclusions (one per line)"><textarea rows={6} value={(f.inclusions ?? []).join("\n")} onChange={(e) => set("inclusions", e.target.value.split("\n"))} /></Field>
+              <Field label="Exclusions (one per line)"><textarea rows={6} value={(f.exclusions ?? []).join("\n")} onChange={(e) => set("exclusions", e.target.value.split("\n"))} /></Field>
+              <Field label="Transportation / transfers" wide><input value={f.transfers ?? ""} onChange={(e) => set("transfers", e.target.value)} /></Field>
+              <Field label="Flight information" wide><input value={f.flight_info ?? ""} onChange={(e) => set("flight_info", e.target.value)} /></Field>
+              <Field label="Visa arrangements" wide help="Do not promise approval. Say who applies and what is covered."><textarea rows={2} value={f.visa_arrangement ?? ""} onChange={(e) => set("visa_arrangement", e.target.value)} /></Field>
+              <Field label="Booking conditions" wide><textarea rows={3} value={f.booking_conditions ?? ""} onChange={(e) => set("booking_conditions", e.target.value)} /></Field>
+            </div></Card>
+          </fieldset>
+          {manage && <div style={{ marginTop: 16 }}><Btn kind="primary" onClick={save}>Save package</Btn></div>}
+          {!isNew && <PackageParts id={id} manage={manage} />}
+        </>)}
+      </LoadView>
     </>
   );
 }
 
-function Departures({ packageId, deps, manage, reload }: { packageId: string; deps: Dep[]; manage: boolean; reload: () => void }) {
-  const [n, setN] = useState({ season: "december", depart_date: "", return_date: "", capacity: "", airline: "", price_adult: "" });
-  const [msg, setMsg] = useState("");
-  const add = async () => {
-    const nights = n.depart_date && n.return_date ? Math.round((+new Date(n.return_date) - +new Date(n.depart_date)) / 864e5) : null;
-    const { error } = await supabase.from("package_departures").insert({
-      package_id: packageId, season: n.season, depart_date: n.depart_date, return_date: n.return_date, duration_nights: nights,
-      capacity: num(n.capacity), airline: n.airline || null, price_adult: num(n.price_adult), published: false,
-    });
-    if (error) setMsg(error.message); else { setMsg(""); setN({ ...n, depart_date: "", return_date: "", capacity: "" }); reload(); }
-  };
-  const toggle = async (d: Dep) => {
-    const { error } = await supabase.from("package_departures").update({ published: !d.published }).eq("id", d.id);
-    if (error) setMsg(error.message); else reload();
-  };
-  const del = async (d: Dep) => {
-    if (!window.confirm("Delete this departure?")) return;
-    const { error } = await supabase.from("package_departures").delete().eq("id", d.id);
-    if (error) setMsg("This departure cannot be deleted. It may have bookings. Unpublish it instead."); else reload();
-  };
+export function PackageParts({ id, manage }: { id: string; manage: boolean }) {
+  const nights = (v: Rec) => (v.depart_date && v.return_date ? Math.round((+new Date(v.return_date) - +new Date(v.depart_date)) / 864e5) : null);
   return (
     <>
-      <h2>Departures</h2>
-      {msg && <p className="field-error" role="alert">{msg}</p>}
-      <div className="table-wrap"><table className="data-table">
-        <thead><tr><th>Period</th><th>Departs</th><th>Returns</th><th>Seats</th><th>Airline</th><th>Public</th>{manage && <th />}</tr></thead>
-        <tbody>{deps.length === 0 && <tr><td colSpan={7}>No departures yet.</td></tr>}{deps.map((d) => (
-          <tr key={d.id}><td>{d.season}</td><td>{d.depart_date}</td><td>{d.return_date}</td><td>{d.capacity ?? "No limit"}</td><td>{d.airline ?? "·"}</td>
-            <td>{manage ? <input type="checkbox" checked={d.published} onChange={() => toggle(d)} aria-label="Published" /> : d.published ? "Yes" : "No"}</td>
-            {manage && <td><button className="btn btn--secondary btn--sm" onClick={() => del(d)}><span>Delete</span></button></td>}</tr>))}</tbody>
-      </table></div>
-      {manage && (
-        <div className="inline-form">
-          <select value={n.season} onChange={(e) => setN({ ...n, season: e.target.value })}>{["december", "january", "ramadan", "other"].map((s) => <option key={s}>{s}</option>)}</select>
-          <input type="date" value={n.depart_date} onChange={(e) => setN({ ...n, depart_date: e.target.value })} aria-label="Departure date" />
-          <input type="date" value={n.return_date} onChange={(e) => setN({ ...n, return_date: e.target.value })} aria-label="Return date" />
-          <input type="number" min="0" placeholder="Seats" value={n.capacity} onChange={(e) => setN({ ...n, capacity: e.target.value })} />
-          <input placeholder="Airline" value={n.airline} onChange={(e) => setN({ ...n, airline: e.target.value })} />
-          <input type="number" min="0" placeholder="Adult price override" value={n.price_adult} onChange={(e) => setN({ ...n, price_adult: e.target.value })} />
-          <button className="btn btn--primary btn--sm" disabled={!n.depart_date || !n.return_date} onClick={add}><span>Add departure</span></button>
-        </div>
-      )}
+      <Crud<Rec> embedded table="package_departures" where={{ package_id: id }} createDefaults={{ package_id: id }} title="Departures" noun="departure" orderBy={{ col: "depart_date", asc: true }} pageSize={10}
+        subtitle="Add real, confirmed dates only. A departure is hidden from the public until you publish it." canCreate={manage} canEdit={manage} canDelete={manage}
+        toRow={(v) => ({ ...v, package_id: id, duration_nights: nights(v) })} validate={(v) => (v.return_date && v.depart_date && v.return_date <= v.depart_date ? "The return date must be after the departure date." : null)}
+        columns={[{ key: "s", header: "Period", render: (r) => label(r.season) }, { key: "d", header: "Departs", render: (r) => fmtDate(r.depart_date) }, { key: "r", header: "Returns", render: (r) => fmtDate(r.return_date) }, { key: "n", header: "Nights", className: "num", render: (r) => r.duration_nights ?? "—" },
+          { key: "c", header: "Capacity", className: "num", render: (r) => r.capacity ?? "No limit" }, { key: "a", header: "Airline", render: (r) => r.airline ?? "—" }, { key: "p", header: "Public", render: (r) => <Badge status={r.published ? "published" : "draft"} text={r.published ? "Published" : "Hidden"} /> }]}
+        fields={[{ name: "season", label: "Departure period", type: "select", options: SEASONS, required: true }, { name: "depart_date", label: "Departure date", type: "date", required: true }, { name: "return_date", label: "Return date", type: "date", required: true },
+          { name: "capacity", label: "Capacity (seats)", type: "number", min: 0, help: "Leave empty for no limit." }, { name: "airline", label: "Airline", type: "text" }, { name: "flight_info", label: "Flight details", type: "text" },
+          { name: "price_adult", label: "Adult price override (NGN)", type: "number", min: 0 }, { name: "price_child", label: "Child price override", type: "number", min: 0 }, { name: "price_infant", label: "Infant price override", type: "number", min: 0 },
+          { name: "notes", label: "Internal notes", type: "textarea", rows: 2 }, { name: "published", label: "Publish this departure", type: "check" }]} />
+      <Crud<Rec> embedded table="package_accommodations" where={{ package_id: id }} createDefaults={{ package_id: id }} title="Accommodation" noun="hotel" orderBy={{ col: "sort_order", asc: true }} pageSize={10}
+        canCreate={manage} canEdit={manage} canDelete={manage} toRow={(v) => ({ ...v, package_id: id })}
+        columns={[{ key: "c", header: "City", render: (r) => label(r.city) }, { key: "h", header: "Hotel", render: (r) => r.hotel_name }, { key: "o", header: "Room occupancy", render: (r) => r.room_occupancy ?? "—" }, { key: "n", header: "Nights", className: "num", render: (r) => r.nights ?? "—" }, { key: "d", header: "Distance note", render: (r) => r.distance_note ?? "—" }]}
+        fields={[{ name: "city", label: "City", type: "select", required: true, options: [{ value: "makkah", label: "Makkah" }, { value: "madinah", label: "Madinah" }, { value: "other", label: "Other" }] }, { name: "hotel_name", label: "Hotel name", type: "text", required: true },
+          { name: "room_occupancy", label: "Room occupancy", type: "text", placeholder: "e.g. Quad sharing" }, { name: "nights", label: "Nights", type: "number", min: 1 }, { name: "distance_note", label: "Distance note", type: "text", wide: true, help: "Only state distances you have confirmed." }, { name: "sort_order", label: "Display order", type: "number", defaultValue: 0 }]} />
     </>
   );
 }
+
+// kept for the Departures page: quick helper used there
+export const upcoming = (d: Rec) => d.depart_date >= iso(addDays(new Date(), 0));
+export { rpc };

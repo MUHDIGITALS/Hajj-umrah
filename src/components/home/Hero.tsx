@@ -3,6 +3,8 @@ import Button from "../ui/Button";
 import { GeometricPanel } from "../ui/Art";
 import SearchBar from "./SearchBar";
 import TrustStrip from "./TrustStrip";
+import { mediaUrl } from "../../lib/supabase";
+import { safeLink, useSiteContent } from "../../hooks/useSiteContent";
 
 function Waves() {
   return (
@@ -35,7 +37,12 @@ const slides = [
   },
 ];
 
+interface HeroCms { heading_strong?: string; heading_line?: string; lead?: string; cta_label?: string; cta_to?: string; secondary_label?: string; secondary_to?: string; background_image?: string }
+
 export default function Hero() {
+  const cms = useSiteContent<HeroCms>("home_hero");
+  const view = slides.map((s, i) => (i === 0 && cms ? { ...s, strong: cms.heading_strong || s.strong, line: cms.heading_line || s.line, lead: cms.lead || s.lead, cta: cms.cta_label || s.cta, to: safeLink(cms.cta_to, s.to) } : s));
+  const heroImg = cms?.background_image ? mediaUrl(cms.background_image) : null;
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -53,7 +60,7 @@ export default function Hero() {
 
         <div className="hero-media">
           <img
-            src="/hero.jpg"
+            src={heroImg ?? "/hero.jpg"}
             width={892}
             height={636}
             alt="Pilgrims gathered around the Kaaba in Masjid al-Haram at sunset"
@@ -70,7 +77,7 @@ export default function Hero() {
             </div>
 
             <div className="hero-slides">
-              {slides.map((sl, i) => {
+              {view.map((sl, i) => {
                 const Title = i === 0 ? "h1" : "p";
                 return (
                   <div
@@ -87,8 +94,8 @@ export default function Hero() {
                       <Button to={sl.to} arrow>
                         {sl.cta}
                       </Button>
-                      <Button to="/contact" variant="secondary">
-                        Speak With Our Team
+                      <Button to={i === 0 && cms?.secondary_to ? safeLink(cms.secondary_to, "/contact") : "/contact"} variant="secondary">
+                        {i === 0 && cms?.secondary_label ? cms.secondary_label : "Speak With Our Team"}
                       </Button>
                     </div>
                   </div>

@@ -18,3 +18,7 @@ Consider turning off public sign-ups in Supabase Auth settings.
 
 ## Pilgrim portal (preview)
 /login, /register and /my-booking ("My Sacred Journey") are front-end previews: forms validate input but are not yet connected to Supabase sign-in, and no booking data is shown.
+
+
+## Admin platform
+See `docs/ADMIN_AUDIT.md` (what existed) and `docs/IMPLEMENTATION_REPORT.md` (what was built, migrations to run first, external setup, deployment).

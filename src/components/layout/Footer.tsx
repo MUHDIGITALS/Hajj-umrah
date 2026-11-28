@@ -16,7 +16,7 @@ const columns = [
     title: "Travel",
     links: [
       { to: "/packages", label: "Umrah Packages" },
-      { to: "/umrah-visa", label: "Umrah Visa Assistance" },
+      { to: "/visa-assistance", label: "Umrah Visa Assistance" },
       { to: "/hajj", label: "Register Interest in Hajj" },
       { to: "/guide", label: "Pilgrim’s Guide" },
       { to: "/journal", label: "Travel Journal" },

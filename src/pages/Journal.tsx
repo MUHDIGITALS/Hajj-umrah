@@ -11,6 +11,7 @@ export interface Article { id: string; slug: string; title: string; excerpt: str
 export default function Journal() {
   useSeo("Travel Journal", "Travel updates, preparation notes and guidance from Wetravels Nusuk Services.");
   const [state, retry] = useLoad<Article[]>(async () => {
+    await supabase.rpc("publish_due_articles"); // releases posts scheduled for now or earlier
     const { data, error } = await supabase.from("articles").select("id,slug,title,excerpt,category,cover_path,cover_alt,author_name,published_at").eq("status", "published").order("published_at", { ascending: false });
     if (error) throw error;
     return data ?? [];

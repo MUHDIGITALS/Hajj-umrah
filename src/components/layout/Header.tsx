@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "../../router";
 import { Icon, Logo } from "../Icons";
+import { safeLink, useSiteContent } from "../../hooks/useSiteContent";
 
-const navLinks = [
+const defaultNav = [
   { to: "/", label: "Home" },
   { to: "/packages", label: "Packages" },
   { to: "/about", label: "About Us" },
@@ -13,6 +14,8 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const cms = useSiteContent<{ items?: { to: string; label: string }[] }>("nav");
+  const navLinks = cms?.items?.length ? cms.items.filter((i) => i.label).map((i) => ({ to: safeLink(i.to, "/"), label: i.label })) : defaultNav;
   const { path } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

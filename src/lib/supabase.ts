@@ -29,10 +29,33 @@ const MESSAGES: Record<string, string> = {
   rate_limited: "Too many attempts. Please try again later.",
   forbidden: "You do not have permission to do that.",
   terminal_status: "This booking is already closed.",
-  reason_required: "Please give a reason for cancelling.",
+  reason_required: "Please give a reason (at least a few words).",
+  invalid_amount: "Enter an amount greater than zero.",
+  reference_required: "Enter the payment or transfer reference.",
+  not_found: "That record no longer exists.",
+  invalid_status: "That status is not allowed.",
+  invalid_transition: "That change is not allowed from the current status.",
+  second_person_required: "A different authorised person must approve this.",
+  refund_exceeds_paid: "The refund is more than the verified payments on this booking.",
+  approval_required: "This page needs approval from an administrator before it can be published.",
+  article_must_be_reviewed_first: "Move the article to In review before publishing or scheduling it.",
+  schedule_date_required: "Choose a publication date and time.",
+  invalid_passport: "Enter a valid passport number (letters and digits only).",
+  cannot_change_self: "You cannot change your own role or deactivate yourself.",
+  last_super_admin: "There must always be at least one active super administrator.",
+  user_not_found: "No account with that email. Create the login in Supabase Auth first.",
+  asset_approved_needs_consent: "Confirm consent before approving this media.",
+  gallery_approved_needs_consent: "Confirm consent before approving this media.",
+  testimonials_approved_needs_consent: "Confirm the customer's consent before approving.",
+  testimonials_image_needs_consent: "A photo can only be attached where consent is confirmed.",
+  duplicate_key: "That value is already in use.",
+  violates_foreign_key: "This record is linked to other records and cannot be removed.",
 };
 export function friendlyError(e: unknown): string {
   const msg = String((e as { message?: string })?.message ?? e ?? "");
   for (const k of Object.keys(MESSAGES)) if (msg.includes(k)) return MESSAGES[k];
+  if (/duplicate key/i.test(msg)) return MESSAGES.duplicate_key;
+  if (/foreign key/i.test(msg)) return MESSAGES.violates_foreign_key;
+  if (/row-level security|permission denied/i.test(msg)) return MESSAGES.forbidden;
   return "Something went wrong. Please try again.";
 }

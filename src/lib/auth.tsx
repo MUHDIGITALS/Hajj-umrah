@@ -8,6 +8,7 @@ interface AuthValue {
   session: Session | null;
   staff: Staff | null;
   can: (perm: string) => boolean;
+  canAny: (...perms: string[]) => boolean;
   signOut: () => Promise<void>;
 }
 const Ctx = createContext<AuthValue | null>(null);
@@ -40,6 +41,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data } = await supabase.from("role_permissions").select("permission").eq("role", s.role);
         p = (data ?? []).map((r) => r.permission as string);
       }
+      if (s?.active && !sessionStorage.getItem("wt_signin_logged")) {
+        sessionStorage.setItem("wt_signin_logged", "1");
+        void supabase.rpc("log_staff_event", { p_action: "sign_in" });
+      }
       if (live) {
         setStaff(s?.active ? (s as Staff) : null);
         setPerms(p);
@@ -56,7 +61,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     staff,
     can: (perm) => perms.includes(perm),
+    canAny: (...ps) => ps.length === 0 || ps.some((x) => perms.includes(x)),
     signOut: async () => {
+      sessionStorage.removeItem("wt_signin_logged");
       await supabase.auth.signOut();
     },
   };

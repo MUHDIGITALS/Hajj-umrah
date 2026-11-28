@@ -8,6 +8,7 @@ import type { Article } from "./Journal";
 
 export default function JournalArticle({ slug }: { slug: string }) {
   const [state, retry] = useLoad<Article | null>(async () => {
+    await supabase.rpc("publish_due_articles"); // releases posts scheduled for now or earlier
     const { data, error } = await supabase.from("articles").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
     if (error) throw error;
     return data;
