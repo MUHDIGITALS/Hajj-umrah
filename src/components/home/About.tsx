@@ -1,16 +1,18 @@
 import Photo from "../ui/Photo";
-import { Icon } from "../Icons";
+import { Icon, type IconName } from "../Icons";
 import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 
-export const principles = [
-  { title: "Thoughtful travel planning", text: "Every itinerary is set out so you know what to expect." },
-  { title: "Clear communication", text: "Plain answers, in writing, whenever you need them." },
-  { title: "Organised arrangements", text: "Details are coordinated so you can focus on worship." },
-  { title: "Customer assistance", text: "A real person to talk to when you have questions." },
-  { title: "Transparent package information", text: "What is included and excluded is stated up front." },
-  { title: "Support before departure", text: "Preparation guidance well before you travel." },
+export const principles: { title: string; text: string; icon: IconName }[] = [
+  { icon: "pin", title: "Thoughtful travel planning", text: "Every itinerary is set out so you know what to expect." },
+  { icon: "mail", title: "Clear communication", text: "Plain answers, in writing, whenever you need them." },
+  { icon: "calendar", title: "Organised arrangements", text: "Details are coordinated so you can focus on worship." },
+  { icon: "headset", title: "Customer assistance", text: "A real person to talk to when you have questions." },
+  { icon: "clipboard", title: "Transparent package information", text: "What is included and excluded is stated up front." },
+  { icon: "lifebuoy", title: "Support before departure", text: "Preparation guidance well before you travel." },
+  { icon: "suitcase", title: "Umrah packages", text: "Packages arranged around your group, dates and needs." },
+  { icon: "file", title: "Visa assistance", text: "Guidance through each step of your Umrah visa application." },
 ];
 
 export default function About() {
@@ -33,7 +35,7 @@ export default function About() {
           <ul className="principles">
             {principles.map((p) => (
               <li key={p.title}>
-                <Icon name="check" size={22} strokeWidth={2.2} />
+                <i className="p-ico"><Icon name={p.icon} size={20} strokeWidth={1.9} /></i>
                 <div>
                   <strong>{p.title}</strong>
                   <span>{p.text}</span>
@@ -41,9 +43,14 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <Button to="/about" variant="secondary" arrow>
-            About Wetravels
-          </Button>
+          <div className="btn-row">
+            <Button to="/packages" variant="gold" arrow>
+              View Packages
+            </Button>
+            <Button to="/about" variant="secondary" arrow>
+              About Wetravels
+            </Button>
+          </div>
         </Reveal>
       </div>
     </section>

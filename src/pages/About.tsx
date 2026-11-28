@@ -32,7 +32,7 @@ export default function About() {
           <ul className="principles">
             {principles.map((p) => (
               <li key={p.title}>
-                <Icon name="check" size={22} strokeWidth={2.2} />
+                <i className="p-ico"><Icon name={p.icon} size={20} strokeWidth={1.9} /></i>
                 <div><strong>{p.title}</strong><span>{p.text}</span></div>
               </li>
             ))}

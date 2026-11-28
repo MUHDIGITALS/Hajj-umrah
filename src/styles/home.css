@@ -465,9 +465,27 @@
   gap: 12px;
   align-items: flex-start;
 }
-.principles svg {
-  margin-top: 3px;
+.principles .p-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold-soft);
+  box-shadow: 0 0 0 3px rgba(201, 154, 54, 0.4);
+  font-style: normal;
+  margin: 2px 4px 0 3px;
+}
+.principles strong {
+  font-weight: 700;
   color: var(--navy);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .principles strong,
 .principles span {
@@ -847,4 +865,9 @@
   .hero-copy {
     padding-top: calc(var(--header-h) + 56px);
   }
+}
+
+/* Butter tone carries from the hero into the packages section */
+#packages {
+  background: linear-gradient(180deg, #fbf5e6 0%, #fdf9ee 100%);
 }
