@@ -36,7 +36,7 @@ export default function FeaturedPackages() {
           }
         </Async>
         <div className="center-row">
-          <Button to="/packages" variant="secondary" arrow>
+          <Button to="/packages" variant="gold" arrow>
             View All Packages
           </Button>
         </div>

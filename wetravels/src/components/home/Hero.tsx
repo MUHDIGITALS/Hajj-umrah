@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import { GeometricPanel } from "../ui/Art";
 import SearchBar from "./SearchBar";
@@ -16,7 +17,32 @@ function Waves() {
   );
 }
 
+const slides = [
+  {
+    strong: "Hajj & Umrah",
+    line: "Made Easy.",
+    lead: "Plan your pilgrimage with greater clarity, thoughtful travel arrangements and dedicated assistance throughout your journey.",
+    cta: "Explore Packages",
+    to: "/packages",
+  },
+  {
+    strong: "Umrah Visa",
+    line: "In less than 24 hrs.",
+    lead: "Fast, dependable Umrah visa assistance from a team that guides you through every step of the application.",
+    cta: "Apply for Your Visa",
+    to: "/visa-assistance",
+  },
+];
+
 export default function Hero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 3000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-main">
@@ -42,23 +68,31 @@ export default function Hero() {
               <span className="eyebrow-line eyebrow-line--end" aria-hidden="true" />
             </div>
 
-            <h1 id="hero-title" className="hero-title">
-              <span className="hero-title-strong">Hajj &amp; Umrah</span>
-              <span>Made Easy.</span>
-            </h1>
-
-            <p className="hero-lead">
-              Plan your pilgrimage with greater clarity, thoughtful travel arrangements and dedicated assistance
-              throughout your journey.
-            </p>
-
-            <div className="cta-row">
-              <Button to="/packages" arrow>
-                Explore Packages
-              </Button>
-              <Button to="/contact" variant="secondary">
-                Speak With Our Team
-              </Button>
+            <div className="hero-slides">
+              {slides.map((sl, i) => {
+                const Title = i === 0 ? "h1" : "p";
+                return (
+                  <div
+                    key={sl.strong}
+                    className={`hero-slide${i === active ? " is-active" : ""}`}
+                    aria-hidden={i === active ? undefined : true}
+                  >
+                    <Title {...(i === 0 ? { id: "hero-title" } : {})} className="hero-title">
+                      <span className="hero-title-strong">{sl.strong}</span>
+                      <span>{sl.line}</span>
+                    </Title>
+                    <p className="hero-lead">{sl.lead}</p>
+                    <div className="cta-row">
+                      <Button to={sl.to} arrow>
+                        {sl.cta}
+                      </Button>
+                      <Button to="/contact" variant="secondary">
+                        Speak With Our Team
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
