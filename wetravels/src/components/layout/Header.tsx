@@ -1,0 +1,97 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "../../router";
+import { Icon, Logo } from "../Icons";
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/packages", label: "Packages" },
+  { to: "/about", label: "About Us" },
+  { to: "/guide", label: "Pilgrim’s Guide" },
+  { to: "/journal", label: "Travel Journal" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  const { path } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Close menus on navigation.
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+            setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const is = (to: string) => (to === "/" ? path === "/" : path === to || path.startsWith(to + "/"));
+  const overHero = path === "/" && !scrolled && !open;
+
+  return (
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${overHero ? " is-over-hero" : ""}`}>
+      <div className="container header-inner">
+        <Link className="logo" to="/" aria-label="Wetravels Nusuk Services home">
+          <Logo height={overHero ? 52 : 46} variant={overHero ? "dark" : "light"} />
+        </Link>
+
+        <nav className="nav" aria-label="Main">
+          {navLinks.map((l) => (
+            <Link key={l.to} to={l.to} className={`nav-link${is(l.to) ? " active" : ""}`} aria-current={is(l.to) ? "page" : undefined}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link className="header-cta" to="/umrah-booking">
+          Book Umrah
+        </Link>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name={open ? "close" : "menu"} size={26} strokeWidth={2} />
+        </button>
+      </div>
+
+      <div id="mobile-menu" className={`mobile-menu${open ? " is-open" : ""}`} hidden={!open}>
+        <nav aria-label="Mobile">
+          {navLinks.map((l) => (
+            <Link key={l.to} to={l.to} aria-current={is(l.to) ? "page" : undefined}>
+              {l.label}
+            </Link>
+          ))}
+          <div className="mobile-menu-account">
+            <Link to="/umrah-booking" className="btn btn--primary btn--block">
+              <span>Book Umrah</span>
+            </Link>
+            <a href="https://wa.me/2348032066837" className="btn btn--secondary btn--block" rel="noopener">
+              <span>WhatsApp Us</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+}

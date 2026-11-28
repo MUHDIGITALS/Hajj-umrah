@@ -1,0 +1,71 @@
+import { lazy, Suspense, type ReactElement } from "react";
+import Layout from "./components/layout/Layout";
+import { matchPath, Router, useLocation } from "./router";
+import Home from "./pages/Home";
+
+const About = lazy(() => import("./pages/About"));
+const Packages = lazy(() => import("./pages/Packages"));
+const UmrahBooking = lazy(() => import("./pages/UmrahBooking"));
+const Hajj = lazy(() => import("./pages/Hajj"));
+const Visa = lazy(() => import("./pages/Visa"));
+const Journal = lazy(() => import("./pages/Journal"));
+const JournalArticle = lazy(() => import("./pages/JournalArticle"));
+const AdminApp = lazy(() => import("./pages/admin/AdminApp"));
+const PackageDetails = lazy(() => import("./pages/PackageDetails"));
+const Guide = lazy(() => import("./pages/Guide"));
+const GuideArticle = lazy(() => import("./pages/GuideArticle"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Faq = lazy(() => import("./pages/Faq"));
+const Legal = lazy(() => import("./pages/Legal"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+type Params = Record<string, string>;
+const routes: { pattern: string; render: (p: Params) => ReactElement }[] = [
+  { pattern: "/", render: () => <Home /> },
+  { pattern: "/about", render: () => <About /> },
+  { pattern: "/packages", render: () => <Packages /> },
+  { pattern: "/umrah-packages", render: () => <Packages /> },
+  { pattern: "/umrah-booking", render: () => <UmrahBooking /> },
+  { pattern: "/hajj", render: () => <Hajj /> },
+  { pattern: "/hajj-packages", render: () => <Hajj /> },
+  { pattern: "/visa-assistance", render: () => <Visa /> },
+  { pattern: "/journal", render: () => <Journal /> },
+  { pattern: "/journal/:slug", render: (p) => <JournalArticle slug={p.slug} /> },
+  { pattern: "/packages/:slug", render: (p) => <PackageDetails slug={p.slug} /> },
+  { pattern: "/guide", render: () => <Guide /> },
+  { pattern: "/guide/:slug", render: (p) => <GuideArticle slug={p.slug} /> },
+  { pattern: "/gallery", render: () => <Gallery /> },
+  { pattern: "/contact", render: () => <Contact /> },
+  { pattern: "/faq", render: () => <Faq /> },
+  { pattern: "/privacy", render: () => <Legal kind="privacy" /> },
+  { pattern: "/terms", render: () => <Legal kind="terms" /> },
+  { pattern: "/refund-policy", render: () => <Legal kind="refund" /> },
+  { pattern: "/cookies", render: () => <Legal kind="cookies" /> },
+];
+
+function isAdmin(path: string) {
+  return path === "/admin" || path.startsWith("/admin/");
+}
+
+function Routes() {
+  const { path } = useLocation();
+  if (isAdmin(path)) return <AdminApp />;
+  for (const r of routes) {
+    const params = matchPath(r.pattern, path);
+    if (params) return r.render(params);
+  }
+  return <NotFound />;
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Layout>
+        <Suspense fallback={<div className="route-loading" role="status">Loading…</div>}>
+          <Routes />
+        </Suspense>
+      </Layout>
+    </Router>
+  );
+}

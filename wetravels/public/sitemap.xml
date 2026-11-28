@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace www.example.com with the production domain before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.wetravelsnusukservices.com.ng/</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/about</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/hajj-packages</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/umrah-packages</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/gallery</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/contact</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/faq</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/privacy</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/terms</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/packages/hajj-demo-standard</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/packages/hajj-demo-comfort</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/packages/umrah-demo-essentials</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/packages/umrah-demo-extended</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/preparing-for-hajj</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/preparing-for-umrah</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/ihram-guidelines</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/essential-travel-documents</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/packing-checklist</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/travel-reminders</loc></url>
+  <url><loc>https://www.wetravelsnusukservices.com.ng/guide/duas-and-spiritual-preparation</loc></url>
+</urlset>
