@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "../../router";
 import { Icon, Logo } from "../Icons";
 
-const packageLinks = [
-  { to: "/hajj-packages", label: "Hajj Packages" },
-  { to: "/umrah-packages", label: "Umrah Packages" },
-];
-
-const mainLinks = [
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/packages", label: "Packages" },
   { to: "/about", label: "About Us" },
   { to: "/guide", label: "Pilgrim’s Guide" },
+  { to: "/journal", label: "Travel Journal" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
 ];
@@ -17,14 +15,21 @@ const mainLinks = [
 export default function Header() {
   const { path } = useLocation();
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const dropRef = useRef<HTMLDivElement>(null);
+  // Transparent-over-hero header only on desktop; on mobile it stays solid.
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1041px)").matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1041px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // Close menus on navigation.
   useEffect(() => {
     setOpen(false);
-    setMenu(false);
   }, [path]);
 
   useEffect(() => {
@@ -37,71 +42,35 @@ export default function Header() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMenu(false);
-        setOpen(false);
+            setOpen(false);
       }
     };
-    const onDown = (e: MouseEvent) => {
-      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setMenu(false);
-    };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onDown);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onDown);
     };
   }, []);
 
   const is = (to: string) => (to === "/" ? path === "/" : path === to || path.startsWith(to + "/"));
-  const packagesActive = is("/hajj-packages") || is("/umrah-packages") || is("/packages");
+  const overHero = path === "/" && !scrolled && !open && wide;
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${overHero ? " is-over-hero" : ""}`}>
       <div className="container header-inner">
-        <Link className="logo" to="/" aria-label="HajjWay Travel Services home">
-          <Logo size={56} />
-          <span className="logo-text">
-            <span className="logo-name">HajjWay</span>
-            <span className="logo-sub">TRAVEL SERVICES</span>
-          </span>
+        <Link className="logo" to="/" aria-label="Wetravels Nusuk Services home">
+          <Logo height={overHero ? 52 : 46} variant={overHero ? "dark" : "light"} />
         </Link>
 
         <nav className="nav" aria-label="Main">
-          <Link to="/" className={`nav-link${is("/") ? " active" : ""}`} aria-current={is("/") ? "page" : undefined}>
-            Home
-          </Link>
-
-          <div className="nav-drop" ref={dropRef}>
-            <button
-              type="button"
-              className={`nav-link nav-drop-toggle${packagesActive ? " active" : ""}`}
-              aria-expanded={menu}
-              aria-haspopup="true"
-              onClick={() => setMenu((v) => !v)}
-            >
-              Packages <Icon name="chevron" size={14} strokeWidth={2.4} />
-            </button>
-            {menu && (
-              <div className="nav-drop-panel">
-                {packageLinks.map((l) => (
-                  <Link key={l.to} to={l.to} aria-current={is(l.to) ? "page" : undefined}>
-                    {l.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {mainLinks.map((l) => (
+          {navLinks.map((l) => (
             <Link key={l.to} to={l.to} className={`nav-link${is(l.to) ? " active" : ""}`} aria-current={is(l.to) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <Link className="account-btn" to="/my-booking">
-          <Icon name="user" size={20} strokeWidth={2} />
-          <span>My Booking</span>
+        <Link className="header-cta" to="/umrah-booking">
+          Book Umrah
         </Link>
 
         <button
@@ -118,24 +87,18 @@ export default function Header() {
 
       <div id="mobile-menu" className={`mobile-menu${open ? " is-open" : ""}`} hidden={!open}>
         <nav aria-label="Mobile">
-          <Link to="/">Home</Link>
-          {packageLinks.map((l) => (
-            <Link key={l.to} to={l.to}>
-              {l.label}
-            </Link>
-          ))}
-          {mainLinks.map((l) => (
-            <Link key={l.to} to={l.to}>
+          {navLinks.map((l) => (
+            <Link key={l.to} to={l.to} aria-current={is(l.to) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
           <div className="mobile-menu-account">
-            <Link to="/my-booking" className="btn btn--primary btn--block">
-              <span>My Booking</span>
+            <Link to="/umrah-booking" className="btn btn--primary btn--block">
+              <span>Book Umrah</span>
             </Link>
-            <Link to="/login" className="btn btn--secondary btn--block">
-              <span>Log in</span>
-            </Link>
+            <a href="https://wa.me/2348032066837" className="btn btn--secondary btn--block" rel="noopener">
+              <span>WhatsApp Us</span>
+            </a>
           </div>
         </nav>
       </div>
