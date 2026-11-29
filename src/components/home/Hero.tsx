@@ -23,6 +23,7 @@ const slides = [
   {
     strong: "Hajj & Umrah",
     line: "Made Easy.",
+    small: true,
     lead: "Plan your pilgrimage with greater clarity, thoughtful travel arrangements and dedicated assistance throughout your journey.",
     cta: "Explore Packages",
     to: "/packages",
@@ -47,7 +48,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 3000);
+    const id = window.setInterval(() => setActive((i) => (i + 1) % slides.length), 12000);
     return () => window.clearInterval(id);
   }, []);
 

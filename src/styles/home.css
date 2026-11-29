@@ -78,7 +78,7 @@
 .hero-lead {
   margin: 24px 0 0;
   max-width: 31rem;
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: #2d332f;
 }
@@ -309,7 +309,7 @@
     font-size: 0.8125rem;
   }
   .hero-lead {
-    font-size: 1.125rem;
+    font-size: 0.96875rem;
   }
   .trust {
     grid-template-columns: 1fr;
@@ -870,4 +870,22 @@
 /* Butter tone carries from the hero into the packages section */
 #packages {
   background: linear-gradient(180deg, #fbf5e6 0%, #fdf9ee 100%);
+}
+
+.package-group {
+  margin-bottom: var(--space-4, 40px);
+}
+.package-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--gold);
+}
+.package-group-head h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--navy);
 }

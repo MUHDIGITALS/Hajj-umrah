@@ -1,10 +1,15 @@
 import { searchPackages } from "../../services/api";
 import { useLoad } from "../../hooks/useLoad";
+import { CATEGORY_LABEL } from "../../types/db";
+import type { Category } from "../../types/db";
+import { Link } from "../../router";
 import PackageCard from "../packages/PackageCard";
 import Async from "../ui/Async";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
+
+const ORDER: Category[] = ["standard", "premium", "vvip", "visa_assistance"];
 
 export default function FeaturedPackages() {
   const [state, retry] = useLoad(() => searchPackages(), []);
@@ -27,11 +32,27 @@ export default function FeaturedPackages() {
                 <Button to="/contact">Contact Our Team</Button>
               </div>
             ) : (
-              <div className="package-grid">
-                {list.slice(0, 3).map((p) => (
-                  <PackageCard key={p.slug} pkg={p} />
-                ))}
-              </div>
+              <>
+                {ORDER.map((cat) => {
+                  const items = list.filter((p) => p.category === cat);
+                  if (!items.length) return null;
+                  return (
+                    <div className="package-group" key={cat}>
+                      <div className="package-group-head">
+                        <h3>{CATEGORY_LABEL[cat]}</h3>
+                        <Link to="/packages" className="text-link">
+                          View {CATEGORY_LABEL[cat]} packages
+                        </Link>
+                      </div>
+                      <div className="package-grid">
+                        {items.map((p) => (
+                          <PackageCard key={p.slug} pkg={p} />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </>
             )
           }
         </Async>
