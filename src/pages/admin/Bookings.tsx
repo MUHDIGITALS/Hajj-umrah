@@ -80,7 +80,7 @@ function CreateBooking() {
   const params = useSearchParams();
   const { toast } = useFeedback();
   const { can } = useAuth();
-  const [pk] = useLoad(async () => (await supabase.from("packages").select("id,name,category,status").neq("status", "archived").neq("category", "visa_assistance").order("name")).data ?? [], []);
+  const [pk] = useLoad(async () => (await supabase.from("packages").select("id,name,category,status").neq("status", "archived").neq("category", "visa_assistance").neq("category", "hajj").order("name")).data ?? [], []);
   const [f, setF] = useState<Rec>({ package_id: "", departure_id: "", lead_name: params.get("name") ?? "", email: params.get("email") ?? "", phone: params.get("phone") ?? "", adults: 1, children: 0, infants: 0, children_ages: [], room_preference: "", special_assistance: "", message: "", add_lead: true, consent: false });
   const [deps, setDeps] = useState<Rec[]>([]);
   const [err, setErr] = useState("");

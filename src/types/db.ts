@@ -1,4 +1,4 @@
-export type Category = "standard" | "premium" | "vvip" | "visa_assistance";
+export type Category = "standard" | "premium" | "vvip" | "visa_assistance" | "hajj";
 
 export interface Departure {
   id: string;
@@ -70,6 +70,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   premium: "Premium",
   vvip: "VVIP",
   visa_assistance: "Visa Assistance",
+  hajj: "Hajj",
 };
 export const SEASON_LABEL: Record<string, string> = {
   december: "December",

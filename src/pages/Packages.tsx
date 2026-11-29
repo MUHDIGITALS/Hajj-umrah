@@ -8,7 +8,7 @@ import Button from "../components/ui/Button";
 import PageHero from "../components/ui/PageHero";
 
 export default function Packages() {
-  useSeo("Umrah Packages", "Compare Umrah packages from Wetravels Nusuk Services: standard, premium and VVIP, with departure dates, inclusions and prices.");
+  useSeo("Hajj & Umrah Packages", "Compare Hajj and Umrah packages from Wetravels Nusuk Services, with departure dates, inclusions and prices.");
   const params = useSearchParams();
   const navigate = useNavigate();
   const category = params.get("category") ?? "";
@@ -27,7 +27,7 @@ export default function Packages() {
 
   return (
     <>
-      <PageHero title="Umrah Packages" text="Choose a package, pick an available departure and reserve your place." crumbs={[{ label: "Packages" }]} />
+      <PageHero title="Hajj & Umrah Packages" text="Choose a package, pick an available departure and reserve your place, or register your interest for Hajj." crumbs={[{ label: "Packages" }]} />
       <section className="section" id="results" aria-label="Package results">
         <div className="container">
           <div className="filter-bar">
@@ -38,6 +38,7 @@ export default function Packages() {
                 <option value="standard">Standard</option>
                 <option value="premium">Premium</option>
                 <option value="vvip">VVIP</option>
+                <option value="hajj">Hajj</option>
                 <option value="visa_assistance">Visa Assistance</option>
               </select>
             </label>

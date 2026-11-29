@@ -86,7 +86,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
   { title: "Travel operations", items: [
     { to: "/admin/bookings", label: "Bookings", icon: "calendar", perms: ["bookings.view"] },
     { to: "/admin/pilgrims", label: "Pilgrims", icon: "users", perms: ["pilgrims.view", "bookings.view"] },
-    { to: "/admin/packages", label: "Umrah Packages", icon: "package", perms: ["packages.view"] },
+    { to: "/admin/packages", label: "Hajj & Umrah Packages", icon: "package", perms: ["packages.view"] },
     { to: "/admin/hajj", label: "Hajj Enquiries", icon: "kaaba", perms: ["enquiries.manage"] },
     { to: "/admin/visas", label: "Visa Applications", icon: "visa", perms: ["visas.view"] },
     { to: "/admin/documents", label: "Travel Documents", icon: "folder", perms: ["documents.view"] },

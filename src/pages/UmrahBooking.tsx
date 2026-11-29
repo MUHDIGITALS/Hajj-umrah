@@ -19,7 +19,7 @@ const STEPS = ["Package", "Travellers", "Review"];
 export default function UmrahBooking() {
   useSeo("Reserve Umrah", "Reserve your Umrah package with Wetravels Nusuk Services.", { noindex: true });
   const params = useSearchParams();
-  const [list, retryList] = useLoad(async () => (await searchPackages()).filter((p) => p.category !== "visa_assistance"), []);
+  const [list, retryList] = useLoad(async () => (await searchPackages()).filter((p) => p.category !== "visa_assistance" && p.category !== "hajj"), []);
   const [slug, setSlug] = useState(params.get("package") ?? "");
   const [done, setDone] = useState<BookingResult | null>(null);
 

@@ -13,13 +13,15 @@ import NotFound from "./NotFound";
 
 export default function PackageDetails({ slug }: { slug: string }) {
   const [state, retry] = useLoad(() => getPackage(slug), [slug]);
-  useSeo(state.status === "ok" && state.data ? state.data.name : "Package", state.status === "ok" && state.data?.summary ? state.data.summary : "Umrah package details.");
+  useSeo(state.status === "ok" && state.data ? state.data.name : "Package", state.status === "ok" && state.data?.summary ? state.data.summary : "Package details.");
 
   return (
     <Async state={state} retry={retry}>
       {(pkg) => {
         if (!pkg) return <NotFound />;
         const visa = pkg.category === "visa_assistance";
+        const hajj = pkg.category === "hajj";
+        const enquiryOnly = visa || hajj;
         return (
           <>
             <PageHero title={pkg.name} text={pkg.summary ?? undefined} crumbs={[{ to: "/packages", label: "Packages" }, { label: pkg.name }]} />
@@ -47,7 +49,7 @@ export default function PackageDetails({ slug }: { slug: string }) {
                   </dl>
                   {pkg.discount_note && pkg.price_approved && <Notice>{pkg.discount_note}</Notice>}
 
-                  {!visa && (
+                  {!enquiryOnly && (
                     <>
                       <h2>Available departures</h2>
                       {pkg.departures.length === 0 ? (
@@ -120,8 +122,13 @@ export default function PackageDetails({ slug }: { slug: string }) {
                 </div>
 
                 <aside className="detail-aside" aria-labelledby="reserve-title">
-                  <h2 id="reserve-title">{visa ? "Visa assistance" : "Reserve your place"}</h2>
-                  {visa ? (
+                  <h2 id="reserve-title">{visa ? "Visa assistance" : hajj ? "Register your interest" : "Reserve your place"}</h2>
+                  {hajj ? (
+                    <>
+                      <p>Hajj programmes are arranged by enquiry. Register your interest and our team will contact you with the details.</p>
+                      <Button to="/hajj" block>Register Hajj Interest</Button>
+                    </>
+                  ) : visa ? (
                     <>
                       <p>Visa assistance is handled by enquiry. Tell us your travel dates and we will guide you.</p>
                       <Button to="/visa-assistance" block>Start a Visa Enquiry</Button>

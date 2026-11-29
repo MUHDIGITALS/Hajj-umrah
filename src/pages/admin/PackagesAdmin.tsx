@@ -6,7 +6,7 @@ import { useNavigate, useSearchParams } from "../../router";
 import { Badge, Btn, BtnLink, Card, Check, DataTable, Empty, Field, FilterSelect, LoadView, Notice, PageHeader, SearchBox, addDays, errMsg, fmtDate, iso, label, money, rpc, slugify, useFeedback, type Rec } from "./kit";
 import Crud, { ImageUpload } from "./Crud";
 
-const CATS = [{ value: "standard", label: "Standard" }, { value: "premium", label: "Premium" }, { value: "vvip", label: "VVIP" }, { value: "visa_assistance", label: "Umrah Visa Assistance" }];
+const CATS = [{ value: "standard", label: "Standard" }, { value: "premium", label: "Premium" }, { value: "vvip", label: "VVIP" }, { value: "visa_assistance", label: "Umrah Visa Assistance" }, { value: "hajj", label: "Hajj" }];
 const SEASONS = [{ value: "december", label: "December" }, { value: "january", label: "January" }, { value: "ramadan", label: "Ramadan" }, { value: "other", label: "Other dates" }];
 const catLabel = (c: string) => CATS.find((x) => x.value === c)?.label ?? c;
 
@@ -35,7 +35,7 @@ function List() {
   };
   return (
     <>
-      <PageHeader title="Umrah Packages" subtitle="Only management-approved details should be published. Drafts are never shown to the public." actions={can("packages.manage") ? <BtnLink to="/admin/packages?id=new" kind="gold" icon="plus">Add package</BtnLink> : undefined} />
+      <PageHeader title="Hajj & Umrah Packages" subtitle="Only management-approved details should be published. Drafts are never shown to the public." actions={can("packages.manage") ? <BtnLink to="/admin/packages?id=new" kind="gold" icon="plus">Add package</BtnLink> : undefined} />
       <Card pad={false}><div className="ad-card-body">
         <div className="ad-toolbar"><SearchBox value={q} onChange={setQ} placeholder="Search packages" /><FilterSelect label="Category" value={cat} onChange={setCat} options={CATS} /><FilterSelect label="Status" value={st} onChange={setSt} options={["draft", "published", "archived"].map((v) => ({ value: v, label: label(v) }))} /></div>
         <LoadView state={state} retry={reload}>
