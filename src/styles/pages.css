@@ -463,3 +463,12 @@
     text-align: left;
   }
 }
+
+/* Every page heading uses the same bold serif as the hero's "Hajj & Umrah" */
+main h1,
+main h2,
+main h3,
+main h4 {
+  font-family: var(--serif);
+  font-weight: 700;
+}

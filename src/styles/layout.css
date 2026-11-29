@@ -292,3 +292,23 @@
   background: linear-gradient(135deg, #d8ac4a 0%, var(--gold) 55%, #b88626 100%);
   box-shadow: 0 8px 18px rgba(201, 154, 54, 0.3);
 }
+
+/* Back to home, shown on every page except the home page */
+.back-home {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.back-home:hover,
+.back-home:focus-visible {
+  background: var(--navy);
+  color: #fff;
+}

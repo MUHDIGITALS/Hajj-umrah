@@ -1,4 +1,4 @@
-import { getPackage, formatDate, formatNaira } from "../services/api";
+import { getPackage, peekPackage, formatDate, formatNaira } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import { CATEGORY_LABEL, SEASON_LABEL } from "../types/db";
@@ -12,7 +12,7 @@ import PageHero from "../components/ui/PageHero";
 import NotFound from "./NotFound";
 
 export default function PackageDetails({ slug }: { slug: string }) {
-  const [state, retry] = useLoad(() => getPackage(slug), [slug]);
+  const [state, retry] = useLoad(() => getPackage(slug), [slug], () => peekPackage(slug));
   useSeo(state.status === "ok" && state.data ? state.data.name : "Package", state.status === "ok" && state.data?.summary ? state.data.summary : "Package details.");
 
   return (

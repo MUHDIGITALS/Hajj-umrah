@@ -1,4 +1,4 @@
-import { getFaqs } from "../services/api";
+import { getFaqs, peekFaqs } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import Accordion from "../components/ui/Accordion";
@@ -8,7 +8,7 @@ import PageHero from "../components/ui/PageHero";
 
 export default function Faq() {
   useSeo("Frequently Asked Questions", "Answers to common questions about Umrah bookings, documents and support at Wetravels Nusuk Services.");
-  const [state, retry] = useLoad(getFaqs, []);
+  const [state, retry] = useLoad(getFaqs, [], peekFaqs);
   return (
     <>
       <PageHero title="Frequently Asked Questions" text="Quick answers to common questions." crumbs={[{ label: "FAQ" }]} />

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { searchPackages } from "../../services/api";
+import { peekPackages, searchPackages } from "../../services/api";
 import { useLoad } from "../../hooks/useLoad";
 import type { Category, DbPackage } from "../../types/db";
 import { Link } from "../../router";
@@ -39,7 +39,7 @@ function Rail({ title, to, linkLabel, items }: { title: string; to: string; link
 }
 
 export default function FeaturedPackages() {
-  const [state, retry] = useLoad(() => searchPackages(), []);
+  const [state, retry] = useLoad(() => searchPackages(), [], () => peekPackages());
   return (
     <section className="section" id="packages" aria-labelledby="packages-title">
       <div className="container">

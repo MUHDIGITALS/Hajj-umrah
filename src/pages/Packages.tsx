@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from "../router";
-import { searchPackages } from "../services/api";
+import { peekPackages, searchPackages } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import PackageCard from "../components/packages/PackageCard";
@@ -15,7 +15,7 @@ export default function Packages() {
   const season = params.get("season") ?? "";
   const pilgrims = Number(params.get("pilgrims") ?? "") || 0;
 
-  const [state, retry] = useLoad(() => searchPackages({ category, season, pilgrims: pilgrims || undefined }), [category, season, pilgrims]);
+  const [state, retry] = useLoad(() => searchPackages({ category, season, pilgrims: pilgrims || undefined }), [category, season, pilgrims], () => peekPackages({ category, season, pilgrims: pilgrims || undefined }));
 
   const set = (k: string, v: string) => {
     const next = new URLSearchParams(params);

@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactElement } from "react";
+import { lazy, Suspense, useEffect, type ReactElement } from "react";
 import Layout from "./components/layout/Layout";
 import { matchPath, Router, useLocation } from "./router";
 import Home from "./pages/Home";
@@ -76,7 +76,29 @@ function Site() {
   );
 }
 
+/** After the first screen is up, quietly download the other public pages so every click is instant. */
+function usePrefetchPages() {
+  useEffect(() => {
+    const run = () => {
+      [
+        () => import("./pages/Packages"), () => import("./pages/PackageDetails"), () => import("./pages/Hajj"),
+        () => import("./pages/Visa"), () => import("./pages/Guide"), () => import("./pages/GuideArticle"),
+        () => import("./pages/About"), () => import("./pages/Contact"), () => import("./pages/Faq"),
+        () => import("./pages/Journal"), () => import("./pages/JournalArticle"), () => import("./pages/Gallery"),
+        () => import("./pages/UmrahBooking"), () => import("./pages/Legal"),
+      ].forEach((load) => load().catch(() => undefined));
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(run, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(run, 1200);
+    return () => window.clearTimeout(t);
+  }, []);
+}
+
 export default function App() {
+  usePrefetchPages();
   return (
     <Router>
       <Site />

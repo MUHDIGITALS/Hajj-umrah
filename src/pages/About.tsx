@@ -1,4 +1,4 @@
-import { getSiteContent } from "../services/api";
+import { getSiteContent, peekSiteContent } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import Async from "../components/ui/Async";
@@ -12,7 +12,7 @@ interface AboutC { heading?: string; body?: string[]; profile?: string; vision?:
 
 export default function About() {
   useSeo("About Us", "Learn about Wetravels Nusuk Services: clear arrangements, honest pricing and practical guidance for Hajj and Umrah.");
-  const [state, retry] = useLoad(() => getSiteContent<AboutC>("about"), []);
+  const [state, retry] = useLoad(() => getSiteContent<AboutC>("about"), [], () => peekSiteContent<AboutC>("about"));
   return (
     <>
       <PageHero title="About Wetravels" text="Making Sacred Journeys Easier." crumbs={[{ label: "About Us" }]} />

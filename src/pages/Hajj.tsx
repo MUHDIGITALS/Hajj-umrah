@@ -1,4 +1,4 @@
-import { getSiteContent } from "../services/api";
+import { getSiteContent, peekSiteContent } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import EnquiryForm from "../components/booking/EnquiryForm";
@@ -10,7 +10,7 @@ interface HajjPage { intro?: string; notice?: string }
 
 export default function Hajj() {
   useSeo("Hajj", "Register your interest in Hajj with Wetravels Nusuk Services.");
-  const [state, retry] = useLoad(() => getSiteContent<HajjPage>("hajj_page"), []);
+  const [state, retry] = useLoad(() => getSiteContent<HajjPage>("hajj_page"), [], () => peekSiteContent<HajjPage>("hajj_page"));
   return (
     <>
       <PageHero title="Hajj" text="Register your interest and we will contact you when arrangements are confirmed." crumbs={[{ label: "Hajj" }]} />

@@ -60,6 +60,13 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${overHero ? " is-over-hero" : ""}`}>
       <div className="container header-inner">
+        {path !== "/" && (
+          <Link className="back-home" to="/" aria-label="Back to home">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </Link>
+        )}
         <Link className="logo" to="/" aria-label="Wetravels Nusuk Services home">
           <Logo height={overHero ? 52 : 46} variant="light" />
         </Link>

@@ -1,4 +1,4 @@
-import { getSiteContent } from "../services/api";
+import { getSiteContent, peekSiteContent } from "../services/api";
 import { useLoad } from "../hooks/useLoad";
 import { useSeo } from "../hooks/useSeo";
 import EnquiryForm from "../components/booking/EnquiryForm";
@@ -9,7 +9,7 @@ interface VisaPage { intro?: string; steps?: string[]; who_for?: string; documen
 
 export default function Visa() {
   useSeo("Umrah Visa Assistance", "Umrah visa application assistance from Wetravels Nusuk Services.");
-  const [state, retry] = useLoad(() => getSiteContent<VisaPage>("visa_page"), []);
+  const [state, retry] = useLoad(() => getSiteContent<VisaPage>("visa_page"), [], () => peekSiteContent<VisaPage>("visa_page"));
   return (
     <>
       <PageHero title="Umrah Visa Assistance" text="Help with your application, step by step." crumbs={[{ label: "Visa Assistance" }]} />
