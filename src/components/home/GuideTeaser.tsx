@@ -31,7 +31,7 @@ export default function GuideTeaser() {
         </div>
 
         <ul className="guide-list">
-          {guides.map((g) => (
+          {guides.slice(0, 7).map((g) => (
             <li key={g.slug}>
               <Link to={`/guide/${g.slug}`}>
                 <Icon name={guideIcons[g.icon]} size={26} strokeWidth={1.5} />

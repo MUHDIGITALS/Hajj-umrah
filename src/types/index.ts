@@ -42,6 +42,10 @@ export interface Guide {
   /** Religious content must be verified by a qualified scholar before publishing. */
   religious: boolean;
   sections: { heading: string; body: string[] }[];
+  /** Official and reference links the guide was written from. */
+  sources?: { label: string; url: string }[];
+  /** Month the guide was last checked against its sources. */
+  updated?: string;
 }
 
 export interface Testimonial {

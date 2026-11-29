@@ -889,3 +889,145 @@
   font-size: 1.35rem;
   color: var(--navy);
 }
+
+/* Hero title: navy headline, gold second line (both slides) */
+.hero-title .hero-title-strong {
+  color: var(--navy-deep, #0a1622);
+}
+.hero-title span:not(.hero-title-strong),
+.hero-title span.hero-title-sub {
+  color: #b0801a;
+}
+
+.hero {
+  padding-bottom: 28px;
+}
+
+/* ---------- Package rails: Umrah row, then Hajj row, each scrolls on its own ---------- */
+.package-group-head {
+  align-items: center;
+}
+.rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rail-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0 0 3px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.rail-btn:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.package-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 4px 4px 18px;
+  margin: 0 -4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.package-rail > .package-card {
+  flex: 0 0 min(78vw, 310px);
+  scroll-snap-align: start;
+}
+.package-rail:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Every Detail Matters: heading on top, photo fills the column beside the list ---------- */
+.section--about .section-heading,
+.section--about .heading {
+  margin-bottom: 28px;
+}
+.split--about {
+  align-items: stretch;
+  margin-top: 8px;
+}
+.split--about .split-media {
+  display: flex;
+}
+.split--about .split-media .photo {
+  flex: 1;
+  aspect-ratio: auto !important;
+  min-height: 320px;
+}
+.split--about .split-media .photo img {
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .split--about .split-media .photo {
+    aspect-ratio: 4 / 3 !important;
+    min-height: 0;
+  }
+}
+
+/* ---------- Pilgrimage steps ---------- */
+.steps-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 28px;
+}
+.steps-tab {
+  padding: 10px 26px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.steps-tab.is-on {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.steps-grid {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px 24px;
+}
+.steps-grid li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.steps-grid .timeline-marker {
+  flex: none;
+  margin: 0;
+}
+.steps-grid h3 {
+  font-size: 1.125rem;
+  margin: 0 0 6px;
+}
+.steps-grid p {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}

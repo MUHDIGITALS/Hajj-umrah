@@ -24,6 +24,19 @@ export default function GuideArticle({ slug }: { slug: string }) {
                 ))}
               </section>
             ))}
+            {guide.sources && guide.sources.length > 0 && (
+              <section className="article-sources" aria-labelledby="sources-title">
+                <h2 id="sources-title">Sources and official links</h2>
+                <ul>
+                  {guide.sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                    </li>
+                  ))}
+                </ul>
+                {guide.updated && <p className="article-updated">Last checked against these sources: {guide.updated}.</p>}
+              </section>
+            )}
           </article>
           <aside className="article-aside" aria-label="More guides">
             <h2>More guides</h2>

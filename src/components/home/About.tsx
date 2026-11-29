@@ -17,41 +17,45 @@ export const principles: { title: string; text: string; icon: IconName }[] = [
 
 export default function About() {
   return (
-    <section className="section section--mist" id="about" aria-labelledby="about-title">
-      <div className="container split">
-        <div className="split-media">
-          <Photo
-            image={{ src: "/hero.jpg", alt: "The Kaaba surrounded by pilgrims at dusk", position: "47% 70%", zoom: 1.25 }}
-            width={720}
-            height={860}
-          />
-        </div>
-        <Reveal className="split-copy">
+    <section className="section section--mist section--about" id="about" aria-labelledby="about-title">
+      <div className="container">
+        <Reveal>
           <SectionHeading
             id="about-title"
             title="Every Detail Matters. Every Pilgrim Matters."
             text="Hajj and Umrah are among the most significant journeys of a lifetime. We believe the practical side should be calm, clear and well organised, so that your attention can stay on the purpose of the journey."
           />
-          <ul className="principles">
-            {principles.map((p) => (
-              <li key={p.title}>
-                <i className="p-ico"><Icon name={p.icon} size={20} strokeWidth={1.9} /></i>
-                <div>
-                  <strong>{p.title}</strong>
-                  <span>{p.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="btn-row">
-            <Button to="/packages" variant="gold" arrow>
-              View Packages
-            </Button>
-            <Button to="/about" variant="secondary" arrow>
-              About Wetravels
-            </Button>
-          </div>
         </Reveal>
+        <div className="split split--about">
+          <div className="split-media">
+            <Photo
+              image={{ src: "/hero.jpg", alt: "The Kaaba surrounded by pilgrims at dusk", position: "47% 70%", zoom: 1.25 }}
+              width={720}
+              height={860}
+            />
+          </div>
+          <Reveal className="split-copy">
+            <ul className="principles">
+              {principles.map((p) => (
+                <li key={p.title}>
+                  <i className="p-ico"><Icon name={p.icon} size={20} strokeWidth={1.9} /></i>
+                  <div>
+                    <strong>{p.title}</strong>
+                    <span>{p.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="btn-row">
+              <Button to="/packages" variant="gold" arrow>
+                View Packages
+              </Button>
+              <Button to="/about" variant="secondary" arrow>
+                About Wetravels
+              </Button>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

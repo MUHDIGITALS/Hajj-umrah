@@ -494,3 +494,34 @@ main:focus {
 .art--photo img {
   object-position: 32% 50%;
 }
+
+/* ---------- Guide sources ---------- */
+.article-sources {
+  margin-top: 36px;
+  padding: 22px 24px;
+  background: var(--mist, #f1f2f4);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+}
+.article-sources h2 {
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+}
+.article-sources ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.article-sources li {
+  margin: 4px 0;
+}
+.article-sources a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.article-updated {
+  margin: 12px 0 0;
+  font-size: var(--text-small);
+}

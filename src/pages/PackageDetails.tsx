@@ -4,7 +4,7 @@ import { useSeo } from "../hooks/useSeo";
 import { CATEGORY_LABEL, SEASON_LABEL } from "../types/db";
 import { mediaUrl } from "../lib/supabase";
 import { Icon } from "../components/Icons";
-import { FALLBACK_IMG } from "../components/packages/PackageCard";
+import { packageImage } from "../components/packages/PackageCard";
 import Async from "../components/ui/Async";
 import Button from "../components/ui/Button";
 import Notice from "../components/ui/Notice";
@@ -29,7 +29,7 @@ export default function PackageDetails({ slug }: { slug: string }) {
               <div className="container detail-layout">
                 <div className="detail-main">
                   <div className="photo detail-photo" style={{ aspectRatio: "2 / 1" }}>
-                    <img src={mediaUrl(pkg.image_path) ?? FALLBACK_IMG} alt={pkg.image_alt ?? ""} width={1120} height={560} decoding="async" />
+                    <img src={mediaUrl(pkg.image_path) ?? packageImage(pkg).src} alt={pkg.image_alt ?? packageImage(pkg).alt} width={1120} height={560} decoding="async" />
                   </div>
 
                   {pkg.description && <p>{pkg.description}</p>}

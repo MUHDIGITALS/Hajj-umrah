@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Passport with a visa stamp and an aeroplane">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1B2A"/><stop offset="1" stop-color="#1D3550"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5C578"/><stop offset="1" stop-color="#B8861F"/></linearGradient>
+    <pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 2L46 24L24 46L2 24Z" fill="none" stroke="#E5C578" stroke-opacity=".10"/></pattern>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/><rect width="640" height="480" fill="url(#p)"/>
+  <path d="M30 400C150 330 250 330 330 250S520 120 612 96" fill="none" stroke="#E5C578" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g transform="translate(556 84) rotate(-24)" fill="url(#gold)">
+    <path d="M0 0l16 6l70 -22c8 -2 14 2 12 7s-8 8 -16 10l-44 14l36 34l-8 6l-52 -24l-22 10l-6 -10l14 -14l-26 -12z" transform="scale(.9)"/>
+  </g>
+  <g transform="translate(205 70) rotate(-7 115 150)">
+    <rect x="0" y="0" width="230" height="300" rx="16" fill="#142A44" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="12" y="12" width="206" height="276" rx="10" fill="none" stroke="#E5C578" stroke-opacity=".45"/>
+    <circle cx="115" cy="118" r="52" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="115" cy="118" r="38" fill="none" stroke="#E5C578" stroke-opacity=".6"/>
+    <path d="M102 118a14 14 0 1 0 18-13.4a10.6 10.6 0 1 1-18 13.4z" fill="url(#gold)"/>
+    <circle cx="124" cy="106" r="3" fill="#E5C578"/>
+    <rect x="62" y="196" width="106" height="8" rx="4" fill="url(#gold)"/>
+    <rect x="82" y="216" width="66" height="6" rx="3" fill="#E5C578" fill-opacity=".6"/>
+    <rect x="94" y="234" width="42" height="5" rx="2.5" fill="#E5C578" fill-opacity=".4"/>
+  </g>
+  <g transform="translate(372 258) rotate(-12)">
+    <circle r="62" fill="#0E1B2A" fill-opacity=".55" stroke="#E5C578" stroke-width="3"/>
+    <circle r="50" fill="none" stroke="#E5C578" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M-26 6l18-26l12 14l22-10l-8 24l-30 6z" fill="#E5C578" fill-opacity=".9"/>
+    <rect x="-36" y="26" width="72" height="5" rx="2.5" fill="#E5C578"/>
+  </g>
+</svg>

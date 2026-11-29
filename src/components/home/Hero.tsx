@@ -6,19 +6,6 @@ import TrustStrip from "./TrustStrip";
 import { mediaUrl } from "../../lib/supabase";
 import { safeLink, useSiteContent } from "../../hooks/useSiteContent";
 
-function Waves() {
-  return (
-    <svg className="hero-waves" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1672 142" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 8C150 34 290 112 440 142L0 142Z" fill="#101D2B" />
-      <path d="M0 2C158 28 300 110 460 142" fill="none" stroke="#C99A36" strokeWidth="3.2" vectorEffect="non-scaling-stroke" />
-      <path d="M0 14C146 42 280 116 424 142" fill="none" stroke="#E5C578" strokeWidth="1.2" strokeOpacity=".9" vectorEffect="non-scaling-stroke" />
-      <path d="M1672 30C1560 34 1380 90 1250 142L1672 142Z" fill="#101D2B" />
-      <path d="M1672 20C1550 24 1370 84 1232 142" fill="none" stroke="#C99A36" strokeWidth="3.2" vectorEffect="non-scaling-stroke" />
-      <path d="M1672 34C1560 40 1388 94 1268 142" fill="none" stroke="#E5C578" strokeWidth="1.2" strokeOpacity=".9" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-
 const slides = [
   {
     strong: "Hajj & Umrah",
@@ -112,7 +99,6 @@ export default function Hero() {
       </div>
 
       <TrustStrip />
-      <Waves />
     </section>
   );
 }
