@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "../../router";
 import Footer from "./Footer";
 import Header from "./Header";
+import ChatWidget from "../chat/ChatWidget";
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { path } = useLocation();
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

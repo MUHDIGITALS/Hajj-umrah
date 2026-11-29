@@ -11,6 +11,7 @@ import Bookings from "./Bookings";
 import Pilgrims from "./Pilgrims";
 import PackagesAdmin from "./PackagesAdmin";
 import Enquiries from "./Enquiries";
+import LiveChat from "./LiveChat";
 import Visas from "./Visas";
 import Documents from "./Documents";
 import Departures from "./Departures";
@@ -98,6 +99,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
     { to: "/admin/finance-reports", label: "Financial Reports", icon: "receipt", perms: ["payments.view"] },
   ] },
   { title: "Customer relations", items: [
+    { to: "/admin/chat", label: "Live Chat", icon: "message", perms: ["chat.manage"] },
     { to: "/admin/enquiries", label: "Customer Enquiries", icon: "mail", perms: ["enquiries.manage"] },
     { to: "/admin/followups", label: "Follow-ups", icon: "clock", perms: ["followups.manage"] },
     { to: "/admin/notifications", label: "Notifications", icon: "bell", perms: ["notifications.view"] },
@@ -131,6 +133,7 @@ const ROUTES: Record<string, { perms: string[]; el: () => JSX.Element }> = {
   payments: { perms: ["payments.view"], el: () => <Payments /> },
   refunds: { perms: ["refunds.view"], el: () => <Refunds /> },
   "finance-reports": { perms: ["payments.view"], el: () => <Reports finance /> },
+  chat: { perms: ["chat.manage"], el: () => <LiveChat /> },
   enquiries: { perms: ["enquiries.manage"], el: () => <Enquiries /> },
   followups: { perms: ["followups.manage"], el: () => <FollowUps /> },
   notifications: { perms: ["notifications.view"], el: () => <Notifications /> },
@@ -157,6 +160,7 @@ function Shell() {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [menu, setMenu] = useState<"" | "me" | "quick">("");
   const [unread, setUnread] = useState(0);
+  const [chatUnread, setChatUnread] = useState(0);
   const section = path.split("/")[2] ?? "";
   const route = ROUTES[section];
   const allowed = !!route && canAny(...route.perms);
@@ -175,6 +179,18 @@ function Shell() {
     const t = window.setInterval(load, 60000);
     return () => { live = false; window.clearInterval(t); };
   }, [path, canAny, session]);
+  useEffect(() => {
+    if (!canAny("chat.manage")) return;
+    let live = true;
+    const load = async () => {
+      if (document.hidden) return;
+      const { data } = await supabase.rpc("chat_staff_unread");
+      if (live) setChatUnread(Number(data ?? 0));
+    };
+    void load();
+    const t = window.setInterval(load, 10000);
+    return () => { live = false; window.clearInterval(t); };
+  }, [canAny]);
   // release scheduled journal posts that have come due
   useEffect(() => { if (canAny("content.manage")) void supabase.rpc("publish_due_articles"); }, [canAny]);
 
@@ -208,6 +224,7 @@ function Shell() {
                   return (
                     <Link key={n.to} to={n.to} className={`ad-nav-link${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined}>
                       <AI name={n.icon} />{n.label}
+                      {n.to === "/admin/chat" && chatUnread > 0 && <span className="ad-dot">{chatUnread > 99 ? "99+" : chatUnread}</span>}
                       {n.to === "/admin/notifications" && unread > 0 && <span className="ad-dot">{unread > 99 ? "99+" : unread}</span>}
                     </Link>
                   );

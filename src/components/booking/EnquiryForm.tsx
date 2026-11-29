@@ -3,7 +3,6 @@ import { submitEnquiry, type EnquiryInput } from "../../services/api";
 import { friendlyError } from "../../lib/supabase";
 import { isEmail, isPhone } from "../../services/validation";
 import { SelectField, TextArea, TextField } from "../ui/Fields";
-import Notice from "../ui/Notice";
 import { Icon } from "../Icons";
 
 interface Props {
@@ -11,7 +10,7 @@ interface Props {
   /** Show pilgrim count + preferred contact (Hajj interest). */
   hajj?: boolean;
   /** Extra detail fields stored in `details` (e.g. travel month for visa). */
-  detailFields?: { name: string; label: string; type?: string; hint?: string }[];
+  detailFields?: { name: string; label: string; type?: string; hint?: string; placeholder?: string }[];
   subject?: string;
   submitLabel?: string;
   successTitle?: string;
@@ -84,9 +83,9 @@ export default function EnquiryForm({ kind, hajj, detailFields = [], subject, su
   return (
     <form className="enquiry-form" ref={formRef} onSubmit={onSubmit} noValidate aria-label="Enquiry">
       <div className="form-grid">
-        <TextField label="Full name" name="full_name" autoComplete="name" error={errors.full_name} required />
-        <TextField label="Email" name="email" type="email" autoComplete="email" inputMode="email" error={errors.email} required />
-        <TextField label="Phone number" name="phone" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} required={hajj} hint={hajj ? undefined : "Optional"} />
+        <TextField label="Full name" name="full_name" placeholder="Your full name" autoComplete="name" error={errors.full_name} required />
+        <TextField label="Email" name="email" placeholder="name@example.com" type="email" autoComplete="email" inputMode="email" error={errors.email} required />
+        <TextField label="Phone number" name="phone" placeholder="+234 …" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} required={hajj} hint={hajj ? undefined : "Optional"} />
         {hajj && (
           <>
             <TextField label="Number of pilgrims" name="pilgrims" type="number" min={1} max={100} defaultValue={1} error={errors.pilgrims} required />
@@ -99,11 +98,10 @@ export default function EnquiryForm({ kind, hajj, detailFields = [], subject, su
           </>
         )}
         {detailFields.map((d) => (
-          <TextField key={d.name} label={d.label} name={d.name} type={d.type} maxLength={300} hint={d.hint} />
+          <TextField key={d.name} label={d.label} name={d.name} type={d.type} maxLength={300} hint={d.hint} placeholder={d.placeholder} />
         ))}
       </div>
-      <TextArea label="Message" name="message" rows={4} maxLength={3000} error={errors.message} />
-      <Notice>Please do not enter passport numbers or upload identity documents here. We will explain a secure way to share them.</Notice>
+      <TextArea label="Message" name="message" rows={5} placeholder="Tell us what you are planning, such as the month you would like to travel and how many people will be going." maxLength={3000} error={errors.message} />
       <label className="check-row">
         <input type="checkbox" name="consent" />
         <span>I agree that Wetravels Nusuk Services may contact me about this enquiry. See the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>

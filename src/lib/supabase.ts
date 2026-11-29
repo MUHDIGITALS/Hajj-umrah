@@ -49,6 +49,10 @@ const MESSAGES: Record<string, string> = {
   testimonials_approved_needs_consent: "Confirm the customer's consent before approving.",
   testimonials_image_needs_consent: "A photo can only be attached where consent is confirmed.",
   duplicate_key: "That value is already in use.",
+  chat_disabled: "Live chat is switched off right now. Please use the enquiry form or WhatsApp.",
+  chat_closed: "This chat has ended. Start a new chat to continue.",
+  message_required: "Type a message first.",
+  invalid_rating: "Choose a rating from 1 to 5.",
   violates_foreign_key: "This record is linked to other records and cannot be removed.",
 };
 export function friendlyError(e: unknown): string {
