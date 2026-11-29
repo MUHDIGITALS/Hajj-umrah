@@ -16,9 +16,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Journey />
       <FeaturedPackages />
       <About />
-      <Journey />
       <Destinations />
       <GuideTeaser />
       <Testimonials />
