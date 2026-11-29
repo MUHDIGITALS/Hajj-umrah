@@ -164,7 +164,7 @@ export default function ChatWidget() {
     setOpen(true);
   };
 
-  const waHref = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Assalamu alaikum, I would like to make an enquiry.")}` : "";
+  const waHref = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Assalamu alaikum, I would like to make an enquiry about Wetravels Nusuk Services (Umrah, Hajj or visa).")}` : "";
   const online = !cfg ? null : cfg.online;
 
   return (
