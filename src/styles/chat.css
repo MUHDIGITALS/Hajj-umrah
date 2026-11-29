@@ -13,7 +13,7 @@
   color: var(--ink, #22262b);
 }
 .cw *, .cw *::before, .cw *::after { box-sizing: border-box; }
-.cw button, .cw input, .cw textarea { font: inherit; color: inherit; }
+:where(.cw) button, :where(.cw) input, :where(.cw) textarea { font: inherit; color: inherit; }
 .cw button { cursor: pointer; }
 
 /* Floating buttons */
